@@ -186,7 +186,8 @@ const videos = shorts.map(v => {
   const m = meta[v.youtube_id];
   if (!m) throw new Error(`No metadata for ${v.youtube_id}; run scripts/refresh-catalog.mjs`);
   const blocks = descriptionBlocks(m.description);
-  const title = cleanTitle(v.title);
+  // A hand-written title in data/video-slugs.json wins over the cleaned YouTube title.
+  const title = slugInfo[v.youtube_id]?.title || cleanTitle(v.title);
   return {
     id: v.youtube_id,
     title,
@@ -307,7 +308,9 @@ function analytics() {
 // image: a full URL, or a site path to one of our own 1200x630 JPEGs (share cards, og-default).
 function page({ path, title, description, image, imageAlt, schema = [], body, ogType = "website" }) {
   const url = `${BASE}${path}`;
-  const fullTitle = path === "/" ? title : `${title} | ${SITE}`;
+  // Add the brand only when it fits in ~65 characters and is not already there; never cut the title.
+  const branded = `${title} | ${SITE}`;
+  const fullTitle = path === "/" || title.includes(SITE) || branded.length > 65 ? title : branded;
   const own = !image || image.startsWith("/");
   const img = own ? `${BASE}${image || "/assets/og-default.jpg"}` : image;
   const imgSize = own ? `\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:type" content="image/jpeg">` : "";

@@ -57,7 +57,8 @@
   "slug": "ultra-processed-foods-and-the-brain"
  },
  "2i7qmc51AJQ": {
-  "slug": "climate-change-vector-borne-disease-2"
+  "slug": "climate-change-vector-borne-disease-2",
+  "title": "Climate Change Is Driving More Vector-Borne Disease"
  },
  "3-UEOI9MTb8": {
   "slug": "flu-season-not-over"
@@ -85,7 +86,8 @@
   "romanSummary": "Zyada tar bukhar aur nazla zukam virus se hote hain, jin par antibiotic asar nahin karti. Antibiotic sirf doctor ke nuskhe par lein."
  },
  "3wc1DnBazDk": {
-  "slug": "climate-change-and-environmental-health"
+  "slug": "climate-change-and-environmental-health",
+  "title": "Climate Change and Environmental Health"
  },
  "4kRTih2Ju94": {
   "slug": "kya-salana-checkup-purani-baat-hai",
@@ -130,7 +132,8 @@
   "romanSummary": "Generator carbon monoxide gas chhorta hai jo be-rang aur be-boo hoti hai. Ise ghar ke andar ya band jagah par na chalayen."
  },
  "67f5GGbvkTs": {
-  "slug": "climate-change-vector-borne-disease"
+  "slug": "climate-change-vector-borne-disease",
+  "title": "Climate Change Is Driving More Vector-Borne Disease"
  },
  "68R6beDXaVw": {
   "slug": "kacha-chicken-dhona-zaroori-hai",
@@ -199,13 +202,15 @@
   "slug": "incidence-vs-prevalence"
  },
  "8xy8vlfFGVQ": {
-  "slug": "climate-change-and-environmental-health-2"
+  "slug": "climate-change-and-environmental-health-2",
+  "title": "Climate Change and Environmental Health"
  },
  "90cBQk8hZrk": {
   "slug": "health-programs-start-with-needs-assessment"
  },
  "91aCZVWxuiM": {
-  "slug": "health-informatics"
+  "slug": "health-informatics",
+  "title": "Health Informatics"
  },
  "98EQSyVBueU": {
   "slug": "healthcare-demand-elasticity"
@@ -214,7 +219,8 @@
   "slug": "clean-air-water-and-zip-code"
  },
  "9BSmyxuPl28": {
-  "slug": "infectious-disease-control-pandemic-preparedness"
+  "slug": "infectious-disease-control-pandemic-preparedness",
+  "title": "Infectious Disease Control and Pandemic Preparedness"
  },
  "9N1pRrM1sfw": {
   "slug": "antimicrobial-resistance-and-one-health"
@@ -397,7 +403,8 @@
   "romanSummary": "Annual physical ka tareeqa badal raha hai; ab checkup kaisa hona chahiye."
  },
  "GwdiNIbiT5g": {
-  "slug": "big-data-analytics-ai-in-public-health"
+  "slug": "big-data-analytics-ai-in-public-health",
+  "title": "Big Data, Analytics, and AI in Public Health"
  },
  "HIrmu1VJbuQ": {
   "slug": "ice-cream-and-shark-attacks-correlation"
@@ -421,7 +428,8 @@
   "romanSummary": "Kapre dhone ki pods bachon ko toffee lag sakti hain. Inhen band asal dabbe mein, bachon ki pahunch se door rakhen; munh mein daal le to foran madad lein."
  },
  "Ir8ukwFub50": {
-  "slug": "global-health-security-humanitarian-response"
+  "slug": "global-health-security-humanitarian-response",
+  "title": "Global Health Security and Humanitarian Response"
  },
  "Iv3a1LkUoNE": {
   "slug": "zip-code-vs-genetic-code"
@@ -459,7 +467,8 @@
   "romanSummary": "Scromiting aur cannabinoid hyperemesis syndrome aksar baqaidagi se cannabis istemal karne walon mein dekhe jate hain."
  },
  "K4vSPRW2mbA": {
-  "slug": "global-health-crises-2026-funding"
+  "slug": "global-health-crises-2026-funding",
+  "title": "Global Health Crises in 2026"
  },
  "K5M680XEJYw": {
   "slug": "maternal-health-system-failure"
@@ -516,7 +525,8 @@
   "slug": "mental-health-crisis-and-public-health"
  },
  "NX5kMskB9jQ": {
-  "slug": "health-policy-advocacy-systems-thinking"
+  "slug": "health-policy-advocacy-systems-thinking",
+  "title": "Health Policy, Advocacy, and Systems Thinking"
  },
  "NXCWxSsNjZU": {
   "slug": "maternal-health-hidden-crisis"
@@ -568,7 +578,8 @@
   "romanSummary": "Kache gosht aur sabzi ke takhte alag rakhen, aur istemal ke baad garam sabun wale pani se dhoyen."
  },
  "Ql4ncJudazA": {
-  "slug": "big-data-analytics-ai-in-public-health-2"
+  "slug": "big-data-analytics-ai-in-public-health-2",
+  "title": "Big Data, Analytics, and AI in Public Health"
  },
  "R2RDcMiGiFk": {
   "slug": "food-as-medicine"
@@ -635,7 +646,8 @@
   "romanSummary": "Kam wazan walon ko bhi sugar ho sakti hai. South Asia ke logon mein khatra zyada hota hai, aur pait ke gird charbi wazan se zyada aham ishara hai."
  },
  "Tb4GS25tBe4": {
-  "slug": "health-policy-advocacy-systems-thinking-2"
+  "slug": "health-policy-advocacy-systems-thinking-2",
+  "title": "Health Policy, Advocacy, and Systems Thinking"
  },
  "TdDGkT-8KCE": {
   "slug": "displacement-and-health"
@@ -667,7 +679,8 @@
   "slug": "why-public-health-matters"
  },
  "WLY-SJseqD8": {
-  "slug": "global-health-funding-is-being-cut-2"
+  "slug": "global-health-funding-is-being-cut-2",
+  "title": "Global Health Funding Is Being Cut"
  },
  "WkL9Mc5C9BQ": {
   "slug": "public-health-prevents-disease-upstream"
@@ -704,7 +717,8 @@
   "slug": "why-measles-is-rising"
  },
  "YQfxzddWD_0": {
-  "slug": "cholera-and-mpox-in-crisis-zones"
+  "slug": "cholera-and-mpox-in-crisis-zones",
+  "title": "Cholera and Mpox in Crisis Zones"
  },
  "YcbEdCtGQi4": {
   "slug": "extreme-heat-deadlier-than-floods"
@@ -744,7 +758,8 @@
   "slug": "four-in-ten-cancers-preventable"
  },
  "_rD2erA2ZYg": {
-  "slug": "community-engagement-qualitative-methods"
+  "slug": "community-engagement-qualitative-methods",
+  "title": "Community Engagement and Qualitative Methods"
  },
  "_yo9Qwk9Wh0": {
   "slug": "mental-health-is-public-health"
@@ -790,7 +805,8 @@
   "slug": "rebuilding-trust-in-public-health"
  },
  "cEPR9BfnS28": {
-  "slug": "epidemiology-and-biostatistical-methods"
+  "slug": "epidemiology-and-biostatistical-methods",
+  "title": "Epidemiology and Biostatistical Methods"
  },
  "cNfTjxzSy0E": {
   "slug": "infectious-diseases-are-not-history"
@@ -855,7 +871,8 @@
   "romanSummary": "Sar jhuka kar mobile dekhne se gardan, kandhe aur sar mein dard hota hai. Mobile ko aankhon ki sateh par layen."
  },
  "f4xFlEyF8kM": {
-  "slug": "nutrition-and-food-systems"
+  "slug": "nutrition-and-food-systems",
+  "title": "Nutrition and Food Systems"
  },
  "f50bpEC-5dA": {
   "slug": "bacha-abhi-bolta-nahin-samaat-bhi-janchen",
@@ -878,7 +895,8 @@
   "romanSummary": "Screen par lagataar kaam se aankhen thak jati hain. Khushki, jalan, dhundla dikhna ya sar dard is ki alamaat hain; beech beech mein waqfa dein."
  },
  "ffZ0VMMSgl8": {
-  "slug": "what-war-does-to-a-health-system"
+  "slug": "what-war-does-to-a-health-system",
+  "title": "What War Does to a Health System"
  },
  "gG6mOVi7StQ": {
   "slug": "careers-in-public-health"
@@ -940,7 +958,8 @@
   "romanSummary": "Ghutne ke dard mein harkat bilkul chhor dene se patthe kamzor hote hain. Halki chehalqadmi aur tang seedhi karne ki warzish madad deti hai."
  },
  "iWkTXIa5I9Y": {
-  "slug": "public-health-cybersecurity-and-ethics"
+  "slug": "public-health-cybersecurity-and-ethics",
+  "title": "Public Health Cybersecurity and Ethics"
  },
  "ibpjL0encG4": {
   "slug": "kutte-ke-katne-par-zakhm-pandrah-minute-dhoyen",
@@ -997,7 +1016,8 @@
   "slug": "climate-change-is-a-health-issue"
  },
  "liH050DFDNQ": {
-  "slug": "genomics-and-precision-public-health"
+  "slug": "genomics-and-precision-public-health",
+  "title": "Genomics and Precision Public Health"
  },
  "lqBhu2ddpbI": {
   "slug": "precision-public-health"
@@ -1042,10 +1062,12 @@
   "slug": "is-public-health-ready-for-next-pandemic"
  },
  "owMf6s2kXV0": {
-  "slug": "bird-flu-update-2026"
+  "slug": "bird-flu-update-2026",
+  "title": "Bird Flu Update 2026"
  },
  "pL1OP--3dAg": {
-  "slug": "health-equity-social-justice-disparities"
+  "slug": "health-equity-social-justice-disparities",
+  "title": "Health Equity, Social Justice, and Disparities"
  },
  "pLXvwyAo7hg": {
   "slug": "bache-ko-apni-takleef-batana-sikhayen",
@@ -1053,7 +1075,8 @@
   "romanSummary": "Bacha sirf \"pait mein dard\" kehta hai? Poochhen dard kahan hai, kab se hai aur kaisa hai, taake doctor sahi mashwara de sake."
  },
  "pMjoue_2VzI": {
-  "slug": "one-health-interdisciplinary-approaches"
+  "slug": "one-health-interdisciplinary-approaches",
+  "title": "One Health and Interdisciplinary Approaches"
  },
  "pdULgRGYQZU": {
   "slug": "healthcare-marketing-beyond-promotion"
@@ -1163,7 +1186,8 @@
   "slug": "is-lunch-the-new-cigarette"
  },
  "v-wOxonMQCU": {
-  "slug": "global-health-crises-2026-funding-2"
+  "slug": "global-health-crises-2026-funding-2",
+  "title": "Global Health Crises in 2026"
  },
  "vAX8ZjhKxmk": {
   "slug": "jari-booti-wali-dawa-pharmacist-ko-batayen",
@@ -1193,7 +1217,8 @@
   "romanSummary": "Jama hua gosht kitchen ki mez par pighlana mehfooz nahin. Pehle se fridge mein pighlayen; microwave mein pighlayen to foran pakayen."
  },
  "wIPunRab9v0": {
-  "slug": "disease-x-rat-lungworm-surveillance-2"
+  "slug": "disease-x-rat-lungworm-surveillance-2",
+  "title": "Disease X, Rat Lungworm, and Surveillance"
  },
  "wKki_JRUR5M": {
   "slug": "bijli-gayi-fridge-kab-tak-mehfooz",
@@ -1214,7 +1239,8 @@
   "romanSummary": "\"Natural\" likha ho to hum use be-zarar maan lete hain, magar qudrati hona aur mehfooz hona ek baat nahin."
  },
  "wrM4IQykUko": {
-  "slug": "global-health-funding-is-being-cut"
+  "slug": "global-health-funding-is-being-cut",
+  "title": "Global Health Funding Is Being Cut"
  },
  "x0Xum9JVRQ4": {
   "slug": "degchi-ka-dasta-bahar-ki-taraf-na-rakhen",
@@ -1251,7 +1277,8 @@
   "romanSummary": "Aankh mein qatre dalne se pehle haath sabun se dhoyen aur botal ki nok ko na chhooyen. Dard ya nazar mein tabdeeli ho to foran mashwara lein."
  },
  "xpCXDiUvPHg": {
-  "slug": "disease-x-rat-lungworm-surveillance"
+  "slug": "disease-x-rat-lungworm-surveillance",
+  "title": "Disease X, Rat Lungworm, and Surveillance"
  },
  "xwWst6aVPhg": {
   "slug": "health-equity-in-60-seconds"

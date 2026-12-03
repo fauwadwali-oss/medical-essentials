@@ -15,7 +15,7 @@ A static site with no database and no runtime costs. Everything is generated fro
 | `data/health-topics.json` | Everyday-health topics and which videos belong to each | by hand |
 | `data/learning.json` | Student topics (MPH, MHA/MBA) and the two ordered starter paths | by hand |
 | `data/category-review.json` | Reviewed track (HEALTH / MPH / MHA_MBA) for older videos | by hand |
-| `data/video-slugs.json` | Readable URL slug per video, plus Roman Urdu title and summary for health videos | by hand |
+| `data/video-slugs.json` | Readable URL slug per video, plus Roman Urdu title and summary for health videos, and an optional `title` that replaces a broken YouTube title | by hand |
 | `assets/og/<id>.jpg` | 1200x630 link-preview card per health video (WhatsApp, Facebook) | `scripts/make-share-cards.mjs` |
 | `site.config.json` | `gaMeasurementId` for Google Analytics 4 (empty = no analytics) | by hand |
 
