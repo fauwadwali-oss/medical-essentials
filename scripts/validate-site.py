@@ -65,7 +65,9 @@ for p, page in pages.items():
         assert resolve(href).exists(), (rel, 'broken link', href)
 
 catalog = json.loads((root / 'data/shorts.json').read_text())['shorts']
-slugs = {k: v['slug'] for k, v in json.loads((root.parent / 'data/video-slugs.json').read_text()).items()}
+slug_info = json.loads((root.parent / 'data/video-slugs.json').read_text())
+slugs = {k: v['slug'] for k, v in slug_info.items()}
+dupes = {k: v['duplicateOf'] for k, v in slug_info.items() if v.get('duplicateOf')}
 redirects = (root / '_redirects').read_text()
 rules = [l for l in redirects.splitlines() if l.strip() and not l.lstrip().startswith('#')]
 # Pages treats every rule after the first dynamic one as dynamic (limit 100, extras ignored).
@@ -75,13 +77,20 @@ assert len(rules) - first_dynamic <= 100, ('rules after the first dynamic redire
 sitemap = (root / 'sitemap.xml').read_text()
 locs = re.findall(r'<loc>([^<]+)</loc>', sitemap)
 assert len(locs) == len(set(locs)), 'duplicate sitemap URLs'
-assert len(locs) == len(pages) - 1, ('sitemap vs pages', len(locs), len(pages))
+assert len(locs) == len(pages) - 1 - len(dupes), ('sitemap vs pages', len(locs), len(pages), len(dupes))
 for v in catalog:
     vid = v['youtube_id']
     seg = slugs.get(vid, vid)
     watch = root / 'videos' / seg / 'index.html'
     assert watch.exists(), ('missing watch page', vid)
-    assert f"{BASE}/videos/{seg}/" in locs, ('not in sitemap', vid)
+    if vid in dupes:
+        # A re-upload of another video: page stays live, canonical points at the original.
+        original = f"{BASE}/videos/{slugs.get(dupes[vid], dupes[vid])}/"
+        assert pages[watch].canonical == original, ('duplicate canonical', vid, pages[watch].canonical)
+        assert f"{BASE}/videos/{seg}/" not in locs, ('duplicate in sitemap', vid)
+    else:
+        assert pages[watch].canonical == f"{BASE}/videos/{seg}/", ('canonical', vid, pages[watch].canonical)
+        assert f"{BASE}/videos/{seg}/" in locs, ('not in sitemap', vid)
     if vid in slugs:
         assert not (root / 'videos' / vid).exists(), ('old id page still built', vid)
         assert f"/videos/{vid}/ /videos/{seg}/ 301" in redirects, ('no redirect from id URL', vid)
