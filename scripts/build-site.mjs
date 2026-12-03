@@ -1100,7 +1100,7 @@ ${urls}
 </urlset>
 `);
 
-for (const file of ["robots.txt", "_headers", "CNAME", "480d12e8721d8f08c1cd7f7841c38f28.txt"]) await cp(file, `${OUT}/${file}`);
+for (const file of ["robots.txt", "_headers", "CNAME", "480d12e8721d8f08c1cd7f7841c38f28.txt", "BingSiteAuth.xml"]) await cp(file, `${OUT}/${file}`);
 // Old id URLs → slug URLs. They go BEFORE the hand-written rules: Pages counts every rule
 // after the first dynamic one (":slug", "*") against its 100-rule dynamic limit and
 // silently ignores the rest; static rules ahead of them get the 2,000-rule allowance.
