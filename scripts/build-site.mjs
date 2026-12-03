@@ -50,6 +50,13 @@ const slugOf = new Map();
     seen.add(s.slug);
     slugOf.set(id, s.slug);
   }
+  // duplicateOf: the same video uploaded twice. The copy keeps its page but canonicals to
+  // the original, stays out of the sitemap and is not listed anywhere on the site.
+  for (const [id, s] of Object.entries(slugInfo)) {
+    if (!s.duplicateOf) continue;
+    if (s.duplicateOf === id || !ids.has(s.duplicateOf)) throw new Error(`video-slugs.json: ${id} duplicateOf unknown video ${s.duplicateOf}`);
+    if (slugInfo[s.duplicateOf]?.duplicateOf) throw new Error(`video-slugs.json: ${id} duplicateOf ${s.duplicateOf}, which is itself a duplicate`);
+  }
 }
 
 // Share cards: assets/og/<id>.jpg, made locally by scripts/make-share-cards.mjs (1200x630).
@@ -191,6 +198,7 @@ const videos = shorts.map(v => {
   return {
     id: v.youtube_id,
     title,
+    duplicateOf: slugInfo[v.youtube_id]?.duplicateOf || "",
     roman: slugInfo[v.youtube_id]?.roman || "",
     romanSummary: slugInfo[v.youtube_id]?.romanSummary || "",
     shareCard: shareCards.get(v.youtube_id) || "",
@@ -209,7 +217,9 @@ const videos = shorts.map(v => {
   };
 }).sort((a, b) => b.published.localeCompare(a.published));
 const byId = new Map(videos.map(v => [v.id, v]));
-const health = videos.filter(v => v.track === "HEALTH");
+// Lists show each video once: re-uploaded copies (duplicateOf) are left out.
+const listed = videos.filter(v => !v.duplicateOf);
+const health = listed.filter(v => v.track === "HEALTH");
 const popular = [...health].sort((a, b) => b.views - a.views);
 
 for (const id of guides.keys()) if (!byId.has(id)) throw new Error(`data/guides/${id}.md has no matching video`);
@@ -223,6 +233,7 @@ for (const a of articles.values()) {
 }
 for (const c of [...healthTopics, ...learning]) {
   for (const id of c.ids) if (!byId.has(id)) throw new Error(`${c.slug} lists unknown video ${id}`);
+  c.ids = c.ids.filter(id => !byId.get(id).duplicateOf);
 }
 
 const assetVersion = createHash("sha1")
@@ -306,8 +317,8 @@ function analytics() {
 }
 
 // image: a full URL, or a site path to one of our own 1200x630 JPEGs (share cards, og-default).
-function page({ path, title, description, image, imageAlt, schema = [], body, ogType = "website" }) {
-  const url = `${BASE}${path}`;
+function page({ path, canonicalPath = path, title, description, image, imageAlt, schema = [], body, ogType = "website" }) {
+  const url = `${BASE}${canonicalPath}`;
   // Add the brand only when it fits in ~65 characters and is not already there; never cut the title.
   const branded = `${title} | ${SITE}`;
   const fullTitle = path === "/" || title.includes(SITE) || branded.length > 65 ? title : branded;
@@ -531,7 +542,7 @@ ${videoRail(popular.slice(0, 12), "سب سے زیادہ دیکھی گئی ویڈ
 
 <section class="section" aria-labelledby="latest">
 <div class="wrap">
-${sectionHead("ہر ہفتے نئی ویڈیوز", "تازہ ترین", "latest", { href: "/videos/", label: `تمام ${urduDigits(videos.length)} ویڈیوز` })}
+${sectionHead("ہر ہفتے نئی ویڈیوز", "تازہ ترین", "latest", { href: "/videos/", label: `تمام ${urduDigits(listed.length)} ویڈیوز` })}
 ${videoGrid(latest)}
 </div>
 </section>
@@ -660,10 +671,10 @@ function watchPage(v) {
   else crumbs.push({ name: "تمام ویڈیوز", path: "/videos/" });
   crumbs.push({ name: v.title, path: watchPath(v.id) });
 
-  const pool = topic ? topic.ids.map(id => byId.get(id)) : videos.filter(o => o.track === v.track);
+  const pool = topic ? topic.ids.map(id => byId.get(id)) : listed.filter(o => o.track === v.track);
   const related = pool.filter(o => o.id !== v.id).sort((a, b) => b.views - a.views).slice(0, 8);
   if (related.length < 8) {
-    related.push(...(v.track === "HEALTH" ? popular : videos).filter(o => o.id !== v.id && !related.includes(o)).slice(0, 8 - related.length));
+    related.push(...(v.track === "HEALTH" ? popular : listed).filter(o => o.id !== v.id && !related.includes(o)).slice(0, 8 - related.length));
   }
 
   const description = v.blocks.map(b => b.list
@@ -716,6 +727,7 @@ ${videoGrid(related)}
 
   return page({
     path: watchPath(v.id),
+    canonicalPath: watchPath(v.duplicateOf || v.id),
     title: v.title,
     description: v.guide ? v.guide.summary : v.summary,
     image: v.shareCard || v.poster,
@@ -882,13 +894,13 @@ function libraryPage() {
     `<button type="button" class="chip" data-filter="track:MHA_MBA" aria-pressed="false">ہیلتھ کیئر مینجمنٹ</button>`
   ].join("");
   const crumbs = [{ name: "ہوم", path: "/" }, { name: "تمام ویڈیوز", path: "/videos/" }];
-  const ordered = videos.map((v, i) => ({ v, i }));
+  const ordered = listed.map((v, i) => ({ v, i }));
   const body = `
 <section class="page-head">
 <div class="wrap">
 ${breadcrumbs(crumbs)}
 <h1>ویڈیو لائبریری</h1>
-<p class="lede">${urduDigits(videos.length)} مختصر اردو ویڈیوز۔ موضوع چنیں یا تلاش کریں۔</p>
+<p class="lede">${urduDigits(listed.length)} مختصر اردو ویڈیوز۔ موضوع چنیں یا تلاش کریں۔</p>
 <div class="library-tools">
 <div class="library-search">${icon("search")}<label class="sr-only" for="library-q">ویڈیو تلاش کریں</label><input id="library-q" type="search" placeholder="عنوان سے تلاش کریں…" autocomplete="off"></div>
 <label class="sort"><span>ترتیب</span><select id="library-sort"><option value="new">تازہ ترین</option><option value="popular">سب سے زیادہ دیکھی گئی</option></select></label>
@@ -907,7 +919,7 @@ ${breadcrumbs(crumbs)}
   return page({
     path: "/videos/",
     title: "تمام ویڈیوز: صحت پر اردو ویڈیو لائبریری",
-    description: `${videos.length} مختصر اردو ویڈیوز: بچوں کی صحت، دوائیں، غذائیت، گھر کی حفاظت، عام بیماریاں، پبلک ہیلتھ اور ہیلتھ کیئر مینجمنٹ۔`,
+    description: `${listed.length} مختصر اردو ویڈیوز: بچوں کی صحت، دوائیں، غذائیت، گھر کی حفاظت، عام بیماریاں، پبلک ہیلتھ اور ہیلتھ کیئر مینجمنٹ۔`,
     schema: [ORG, breadcrumbSchema(crumbs)],
     body
   });
@@ -1076,7 +1088,8 @@ lastmod.set("/privacy/", "2026-10-25");
 lastmod.set("/terms/", "2026-10-25");
 const xml = s => esc(s);
 const videoAt = new Map(videos.map(v => [watchPath(v.id), v]));
-const urls = [...pages.keys()].map(path => {
+// Re-uploaded copies canonical to the original, so they stay out of the sitemap.
+const urls = [...pages.keys()].filter(path => !videoAt.get(path)?.duplicateOf).map(path => {
   const v = videoAt.get(path);
   return `<url><loc>${BASE}${path}</loc><lastmod>${v ? (v.guide?.reviewed || v.published.slice(0, 10)) : lastmod.get(path)}</lastmod>${v ? `
 <video:video><video:thumbnail_loc>${v.poster}</video:thumbnail_loc><video:title>${xml(v.title)}</video:title><video:description>${xml(truncate(plainSummary(v.blocks) || v.title, 2000))}</video:description><video:player_loc>https://www.youtube.com/embed/${v.id}</video:player_loc><video:duration>${v.seconds}</video:duration><video:publication_date>${v.published}</video:publication_date></video:video>` : ""}</url>`;

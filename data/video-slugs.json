@@ -58,7 +58,8 @@
  },
  "2i7qmc51AJQ": {
   "slug": "climate-change-vector-borne-disease-2",
-  "title": "Climate Change Is Driving More Vector-Borne Disease"
+  "title": "Climate Change Is Driving More Vector-Borne Disease",
+  "duplicateOf": "67f5GGbvkTs"
  },
  "3-UEOI9MTb8": {
   "slug": "flu-season-not-over"
@@ -203,10 +204,12 @@
  },
  "8xy8vlfFGVQ": {
   "slug": "climate-change-and-environmental-health-2",
-  "title": "Climate Change and Environmental Health"
+  "title": "Climate Change and Environmental Health",
+  "duplicateOf": "3wc1DnBazDk"
  },
  "90cBQk8hZrk": {
-  "slug": "health-programs-start-with-needs-assessment"
+  "slug": "health-programs-start-with-needs-assessment",
+  "title": "Health program کا آغاز flyer سے نہیں، needs assessment سے"
  },
  "91aCZVWxuiM": {
   "slug": "health-informatics",
@@ -400,7 +403,8 @@
  "Gk8qB7oDns8": {
   "slug": "salana-checkup-purani-baat-hai-2",
   "roman": "Kya salana checkup ab purani baat hai?",
-  "romanSummary": "Annual physical ka tareeqa badal raha hai; ab checkup kaisa hona chahiye."
+  "romanSummary": "Annual physical ka tareeqa badal raha hai; ab checkup kaisa hona chahiye.",
+  "duplicateOf": "4kRTih2Ju94"
  },
  "GwdiNIbiT5g": {
   "slug": "big-data-analytics-ai-in-public-health",
@@ -432,7 +436,8 @@
   "title": "Global Health Security and Humanitarian Response"
  },
  "Iv3a1LkUoNE": {
-  "slug": "zip-code-vs-genetic-code"
+  "slug": "zip-code-vs-genetic-code",
+  "title": "آپ کا zip code آپ کے genetic code سے زیادہ صحت کا پتا دیتا ہے"
  },
  "J-0_IVhgbBk": {
   "slug": "why-measles-is-coming-back"
@@ -487,7 +492,8 @@
   "slug": "environmental-health-and-place"
  },
  "L3btx6j6ONw": {
-  "slug": "vaccine-policy-changes"
+  "slug": "vaccine-policy-changes",
+  "title": "Vaccine policy میں تبدیلی public health پر کیسے اثر ڈالتی ہے"
  },
  "LJz_KsS-hPY": {
   "slug": "bachon-ke-kamre-ka-furniture-deewar-se-bandhen",
@@ -535,7 +541,8 @@
   "slug": "prior-authorization-strategic-issue"
  },
  "NpBtq2bG8Y0": {
-  "slug": "ai-and-health-misinformation"
+  "slug": "ai-and-health-misinformation",
+  "title": "AI can spread health misinformation, or explain health clearly"
  },
  "NxLoQyjBrMg": {
   "slug": "strategic-healthcare-recruitment"
@@ -579,7 +586,8 @@
  },
  "Ql4ncJudazA": {
   "slug": "big-data-analytics-ai-in-public-health-2",
-  "title": "Big Data, Analytics, and AI in Public Health"
+  "title": "Big Data, Analytics, and AI in Public Health",
+  "duplicateOf": "GwdiNIbiT5g"
  },
  "R2RDcMiGiFk": {
   "slug": "food-as-medicine"
@@ -647,7 +655,8 @@
  },
  "Tb4GS25tBe4": {
   "slug": "health-policy-advocacy-systems-thinking-2",
-  "title": "Health Policy, Advocacy, and Systems Thinking"
+  "title": "Health Policy, Advocacy, and Systems Thinking",
+  "duplicateOf": "NX5kMskB9jQ"
  },
  "TdDGkT-8KCE": {
   "slug": "displacement-and-health"
@@ -680,7 +689,8 @@
  },
  "WLY-SJseqD8": {
   "slug": "global-health-funding-is-being-cut-2",
-  "title": "Global Health Funding Is Being Cut"
+  "title": "Global Health Funding Is Being Cut",
+  "duplicateOf": "wrM4IQykUko"
  },
  "WkL9Mc5C9BQ": {
   "slug": "public-health-prevents-disease-upstream"
@@ -752,7 +762,8 @@
   "slug": "reproductive-health-rights-access-equity"
  },
  "_SOTWKT-JeM": {
-  "slug": "antimicrobial-resistance-silent-pandemic-3"
+  "slug": "antimicrobial-resistance-silent-pandemic-3",
+  "title": "Antimicrobial resistance: superbugs اور غیر ضروری antibiotics"
  },
  "_UOZ0P-Ylis": {
   "slug": "four-in-ten-cancers-preventable"
@@ -799,7 +810,8 @@
  "bvvbPOFgpxc": {
   "slug": "inflammation-bhi-check-karwayen",
   "roman": "BP, cholesterol, sugar ke saath inflammation bhi?",
-  "romanSummary": "Doctor BP, cholesterol aur sugar check karta hai; inflammation ka kya kirdar hai."
+  "romanSummary": "Doctor BP, cholesterol aur sugar check karta hai; inflammation ka kya kirdar hai.",
+  "title": "BP، cholesterol اور sugar کے ساتھ inflammation بھی؟"
  },
  "c1AJjg_cJq0": {
   "slug": "rebuilding-trust-in-public-health"
@@ -825,7 +837,8 @@
   "romanSummary": "Har shakhs ko bohat zyada protein ki zaroorat nahin. Aap ko waqai kitna protein chahiye aur fiber kyun asal kami hai."
  },
  "dMg18r-h870": {
-  "slug": "vaccine-hesitancy-and-trust"
+  "slug": "vaccine-hesitancy-and-trust",
+  "title": "Vaccine Hesitancy: لوگ انکار کیوں کرتے ہیں، اعتماد کیسے لوٹے؟"
  },
  "dPYa4pWmO8w": {
   "slug": "revenue-cycle-leadership-priority"
@@ -923,7 +936,8 @@
   "slug": "implementation-science"
  },
  "hUF8hJ5rNPA": {
-  "slug": "antimicrobial-resistance-silent-pandemic-2"
+  "slug": "antimicrobial-resistance-silent-pandemic-2",
+  "title": "Antimicrobial resistance: جب antibiotics کام کرنا چھوڑ دیں"
  },
  "hlkaK_PVXUc": {
   "slug": "energy-drink-ka-label-parh-kar-piyen",
@@ -977,7 +991,8 @@
   "romanSummary": "Burhape mein patthon ki taqat (muscle mass) sehat ka aham paimana hai."
  },
  "jYVE6FiDKSE": {
-  "slug": "antimicrobial-resistance-silent-pandemic"
+  "slug": "antimicrobial-resistance-silent-pandemic",
+  "title": "Antimicrobial Resistance: خاموش وبا اور اس کے مقابلے کے تین ستون"
  },
  "jZi4AN2uob8": {
   "slug": "khirki-ki-jaali-bache-ko-nahin-rokti",
@@ -1020,7 +1035,8 @@
   "title": "Genomics and Precision Public Health"
  },
  "lqBhu2ddpbI": {
-  "slug": "precision-public-health"
+  "slug": "precision-public-health",
+  "title": "Precision public health: right help, right place, right time"
  },
  "lzhphxS_0Zo": {
   "slug": "emerging-infections-and-vaccine-policy"
@@ -1187,7 +1203,8 @@
  },
  "v-wOxonMQCU": {
   "slug": "global-health-crises-2026-funding-2",
-  "title": "Global Health Crises in 2026"
+  "title": "Global Health Crises in 2026",
+  "duplicateOf": "K4vSPRW2mbA"
  },
  "vAX8ZjhKxmk": {
   "slug": "jari-booti-wali-dawa-pharmacist-ko-batayen",
@@ -1218,7 +1235,8 @@
  },
  "wIPunRab9v0": {
   "slug": "disease-x-rat-lungworm-surveillance-2",
-  "title": "Disease X, Rat Lungworm, and Surveillance"
+  "title": "Disease X, Rat Lungworm, and Surveillance",
+  "duplicateOf": "xpCXDiUvPHg"
  },
  "wKki_JRUR5M": {
   "slug": "bijli-gayi-fridge-kab-tak-mehfooz",
@@ -1258,7 +1276,8 @@
   "romanSummary": "Achanak bohat shadeed sar dard, ya bukhar aur gardan ki akran ke saath sar dard, khatre ki alamat hai. Aam sar dard aksar neend, pani ki kami aur tanao se hota hai."
  },
  "xZ5vPb5UTng": {
-  "slug": "can-hospitals-survive-heatwaves"
+  "slug": "can-hospitals-survive-heatwaves",
+  "title": "Climate change: کیا hospital heatwave میں چلتا رہ سکتا ہے؟"
  },
  "xcxnKxXoFBg": {
   "slug": "proactive-public-health-surveillance"
