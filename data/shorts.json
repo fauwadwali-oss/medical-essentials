@@ -1,12 +1,32 @@
 {
-  "exported_at": "2026-12-02T03:31:23.116Z",
+  "exported_at": "2026-12-03T03:31:58.660Z",
   "source": {
     "channel_id": "UC8Ux9uG3hYIjKdym7mD-8GA",
     "method": "youtube-data-api",
     "ordering": "newest first"
   },
-  "count": 406,
+  "count": 408,
   "shorts": [
+    {
+      "youtube_id": "cr9z6kR4oCk",
+      "title": "انہیلر بار بار لینا پڑ رہا ہے؟ یہ اشارہ ہے",
+      "url": "https://www.youtube.com/shorts/cr9z6kR4oCk",
+      "track": "HEALTH",
+      "format": "short",
+      "vertical": true,
+      "published_at": "2026-12-02T14:00:31Z",
+      "duration_seconds": 50
+    },
+    {
+      "youtube_id": "7nXUjwTf_rY",
+      "title": "پتے اور کوڑا جلانا؟ دھواں گھر تک آتا ہے",
+      "url": "https://www.youtube.com/shorts/7nXUjwTf_rY",
+      "track": "HEALTH",
+      "format": "short",
+      "vertical": true,
+      "published_at": "2026-12-02T07:00:41Z",
+      "duration_seconds": 47
+    },
     {
       "youtube_id": "jKI3qocf0T0",
       "title": "پریشر ککر: سیل اور ہدایت کی جانچ",
