@@ -1,12 +1,52 @@
 {
-  "exported_at": "2026-12-08T03:24:08.648Z",
+  "exported_at": "2026-12-10T03:29:56.792Z",
   "source": {
     "channel_id": "UC8Ux9uG3hYIjKdym7mD-8GA",
     "method": "youtube-data-api",
     "ordering": "newest first"
   },
-  "count": 418,
+  "count": 422,
   "shorts": [
+    {
+      "youtube_id": "ujtLdbmlXRY",
+      "title": "اسموگ میں ورزش؟ گھر کے اندر بھی ہوا صاف نہیں",
+      "url": "https://www.youtube.com/shorts/ujtLdbmlXRY",
+      "track": "HEALTH",
+      "format": "short",
+      "vertical": true,
+      "published_at": "2026-12-09T14:00:30Z",
+      "duration_seconds": 49
+    },
+    {
+      "youtube_id": "02itLnfGbIQ",
+      "title": "سردیوں میں لمبا سفر؟ نکلنے سے پہلے دو چیزیں",
+      "url": "https://www.youtube.com/shorts/02itLnfGbIQ",
+      "track": "HEALTH",
+      "format": "short",
+      "vertical": true,
+      "published_at": "2026-12-09T07:12:44Z",
+      "duration_seconds": 45
+    },
+    {
+      "youtube_id": "3wVW8fDdeAI",
+      "title": "باتھ روم کا گیزر: بے بو گیس، جان لیوا خطرہ",
+      "url": "https://www.youtube.com/shorts/3wVW8fDdeAI",
+      "track": "HEALTH",
+      "format": "short",
+      "vertical": true,
+      "published_at": "2026-12-08T14:00:33Z",
+      "duration_seconds": 50
+    },
+    {
+      "youtube_id": "AOcYeC9NlCQ",
+      "title": "سیڑھیوں پر پھسلنے سے پہلے یہ دیکھ لیں",
+      "url": "https://www.youtube.com/shorts/AOcYeC9NlCQ",
+      "track": "HEALTH",
+      "format": "short",
+      "vertical": true,
+      "published_at": "2026-12-08T07:00:35Z",
+      "duration_seconds": 44
+    },
     {
       "youtube_id": "kmuk-AHlh7k",
       "title": "دانت کا درد رک گیا؟ مسئلہ شاید ختم نہیں ہوا",
