@@ -427,7 +427,8 @@ ${link("/#about", "ہمارے بارے میں")}
 
 function footer() {
   const year = urduDigits(new Date().getUTCFullYear());
-  return `<footer class="site-footer">
+  return `<div class="frieze" aria-hidden="true"></div>
+<footer class="site-footer">
 <div class="wrap footer-inner">
 <div class="footer-brand">
 <strong lang="en" dir="ltr">Mastering Essentials</strong>
@@ -472,12 +473,12 @@ ${showTopic && v.topic ? `<span class="vtopic">${esc(v.topic.title)}</span>` : "
 </a>
 </li>`;
 }
-const videoGrid = (list, opts) => `<ul class="vgrid">${list.map(v => videoCard(v, opts)).join("\n")}</ul>\n<p class="yt-src">ویڈیوز بشکریہ <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></p>`;
+const videoGrid = (list, opts) => `<ul class="vgrid${opts?.rail ? " vgrid-rail" : ""}">${list.map(v => videoCard(v, opts)).join("\n")}</ul>\n<p class="yt-src">ویڈیوز بشکریہ <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></p>`;
 const videoRail = (list, label) => `<ul class="vrail" aria-label="${esc(label)}">${list.map(v => videoCard(v)).join("\n")}</ul>`;
 
-function sectionHead(kicker, title, id, more) {
+function sectionHead(title, id, more) {
   return `<div class="section-head">
-<div><p class="kicker">${kicker}</p><h2 id="${id}">${title}</h2></div>
+<div><h2 id="${id}">${title}</h2></div>
 ${more ? `<a class="more" href="${more.href}">${more.label} ${icon("arrow")}</a>` : ""}
 </div>`;
 }
@@ -513,23 +514,21 @@ function homePage() {
   const hero = popular.slice(0, 3);
   const latest = health.slice(0, 10);
   const topicCards = healthTopics.map(t => {
-    const sample = [...t.ids].map(id => byId.get(id)).sort((a, b) => b.views - a.views).slice(0, 3);
-    return `<li><a class="topic-card topic-${t.slug}" href="/topics/${t.slug}/">
+    return `<li><a class="topic-card" href="/topics/${t.slug}/">
 <span class="topic-icon">${icon(t.slug)}</span>
 <span class="topic-text"><strong>${esc(t.title)}</strong><span>${esc(t.description)}</span></span>
-<span class="topic-foot"><span class="topic-count">${urduDigits(t.ids.length)} ویڈیوز</span><span class="topic-thumbs">${sample.map(v => `<img src="${thumb(v.id, "default")}" alt="" width="120" height="90" loading="lazy">`).join("")}</span></span>
+<span class="topic-count">${urduDigits(t.ids.length)} ویڈیوز</span>
 </a></li>`;
   }).join("\n");
   const chips = [
     ...healthTopics.slice(0, 4).map(t => `<a class="chip" href="/topics/${t.slug}/">${esc(t.title)}</a>`),
-    `<a class="chip chip-students" href="#students">طلبہ: MPH اور MHA/MBA</a>`
+    `<a class="chip" href="#students">طلبہ: MPH اور MHA/MBA</a>`
   ].join("");
 
   const body = `
 <section class="hero">
 <div class="wrap hero-inner">
 <div class="hero-copy">
-<p class="kicker">ایک منٹ، ایک کام کی بات</p>
 <h1>صحت کی آسان باتیں، اپنی زبان میں</h1>
 <p class="lede">بچوں کی دیکھ بھال، دوا کا درست استعمال، کھانا، گھر کی حفاظت اور عام بیماریاں۔ ہر سوال کا مختصر اور معتبر جواب، صاف اردو میں۔</p>
 <form class="hero-search" action="/videos/" role="search">
@@ -541,51 +540,51 @@ ${icon("search")}
 <div class="chips" aria-label="مقبول موضوعات">${chips}</div>
 </div>
 <div class="hero-stack" aria-hidden="true">
-${hero.map((v, i) => `<a class="stack-card stack-${i + 1}" href="${watchPath(v.id)}" tabindex="-1"><img src="${thumb(v.id)}" alt="" width="480" height="360"${i === 0 ? ' fetchpriority="high"' : ""}></a>`).join("")}
+${hero.map((v, i) => `<a class="stack-card stack-${i + 1}" href="${watchPath(v.id)}" tabindex="-1"><img src="${thumb(v.id)}" alt="" width="480" height="360" loading="lazy"></a>`).join("")}
 </div>
 </div>
 </section>
+<div class="frieze" aria-hidden="true"></div>
 
 <section class="section" aria-labelledby="topics">
 <div class="wrap">
-${sectionHead("موضوع کے لحاظ سے", "آپ کس بارے میں جاننا چاہتے ہیں؟", "topics")}
+${sectionHead("آپ کس بارے میں جاننا چاہتے ہیں؟", "topics")}
 <ul class="topic-grid">${topicCards}</ul>
 </div>
 </section>
 
 ${articles.size ? `<section class="section" aria-labelledby="guides">
 <div class="wrap">
-${sectionHead("تفصیل سے پڑھیں", "مکمل رہنما", "guides", { href: "/guides/", label: "تمام رہنما" })}
+${sectionHead("مکمل رہنما", "guides", { href: "/guides/", label: "تمام رہنما" })}
 ${articleCards([...articles.values()])}
 </div>
 </section>` : ""}
 
 <section class="section section-tint" aria-labelledby="popular">
 <div class="wrap">
-${sectionHead("ناظرین کی پسند", "سب سے زیادہ دیکھی گئی ویڈیوز", "popular", { href: "/videos/?sort=popular", label: "سب دیکھیں" })}
+${sectionHead("سب سے زیادہ دیکھی گئی ویڈیوز", "popular", { href: "/videos/?sort=popular", label: "سب دیکھیں" })}
 ${videoRail(popular.slice(0, 12), "سب سے زیادہ دیکھی گئی ویڈیوز")}
 </div>
 </section>
 
 <section class="section" aria-labelledby="latest">
 <div class="wrap">
-${sectionHead("ہر ہفتے نئی ویڈیوز", "تازہ ترین", "latest", { href: "/videos/", label: `تمام ${urduDigits(listed.length)} ویڈیوز` })}
-${videoGrid(latest)}
+${sectionHead("تازہ ترین", "latest", { href: "/videos/", label: `تمام ${urduDigits(listed.length)} ویڈیوز` })}
+${videoGrid(latest, { rail: true })}
 </div>
 </section>
 
 <section class="section" aria-labelledby="about">
 <div class="wrap">
-${sectionHead("ہمارا طریقہ", "ہم یہ ویڈیوز کیسے بناتے ہیں", "about")}
+${sectionHead("ہم یہ ویڈیوز کیسے بناتے ہیں", "about")}
+<div class="about-grid">
 <ul class="promise">
 <li>${icon("shield", "icon icon-lg")}<h3>معتبر ذرائع</h3><p>مواد تیار کرتے وقت عالمی ادارۂ صحت اور سرکاری صحت اداروں جیسے معتبر ذرائع دیکھے جاتے ہیں۔ جہاں دستیاب ہوں، حوالے تحریری رہنما یا ویڈیو کی تفصیل میں شامل کیے جاتے ہیں۔</p></li>
 <li>${icon("chat", "icon icon-lg")}<h3>صاف اردو</h3><p>مشکل طبی الفاظ کے بجائے وہ زبان جو گھر میں بولی جاتی ہے، تاکہ ہر عمر کے لوگ سمجھ سکیں۔</p></li>
 <li>${icon("clock", "icon icon-lg")}<h3>ایک منٹ سے کم</h3><p>ایک ویڈیو، ایک بات۔ جو آج ہی گھر میں آزمائی جا سکے۔</p></li>
 <li>${icon("image", "icon icon-lg")}<h3>تصاویر <span lang="en" dir="ltr">AI</span> سے بنتی ہیں</h3><p>ویڈیوز میں نظر آنے والے لوگ اور مناظر مصنوعی ذہانت سے بنائے جاتے ہیں۔ یہ اصل مریضوں یا ڈاکٹروں کی تصاویر نہیں ہیں۔</p></li>
 </ul>
-<div class="editorial-note">
-${icon("student", "icon icon-lg")}
-<div><p class="kicker">بانی اور ادارتی نگرانی</p><h3>ڈاکٹر فواد احمد</h3><p>طبی، عوامی صحت اور ہیلتھ کیئر آپریشنز کے پس منظر کے ساتھ، صحت کی بات کو صاف اور قابلِ عمل اردو میں پیش کرنے کی کوشش۔</p><a class="more" href="https://fauwadahmed.com/" target="_blank" rel="noopener">تعارف پڑھیں ${icon("arrow")}</a></div>
+<div class="editorial-note"><h3>ڈاکٹر فواد احمد</h3><p><strong>بانی اور ادارتی نگرانی</strong></p><p>طبی، عوامی صحت اور ہیلتھ کیئر آپریشنز کے پس منظر کے ساتھ، صحت کی بات کو صاف اور قابلِ عمل اردو میں پیش کرنے کی کوشش۔</p><a class="more" href="https://fauwadahmed.com/" target="_blank" rel="noopener">تعارف پڑھیں ${icon("arrow")}</a></div>
 </div>
 <p class="disclaimer">${icon("shield")} یہ ویڈیوز عام معلومات کے لیے ہیں۔ علاج یا دوا میں تبدیلی کے لیے ہمیشہ اپنے ڈاکٹر سے مشورہ کریں۔</p>
 </div>
@@ -593,16 +592,16 @@ ${icon("student", "icon icon-lg")}
 
 <section class="section section-tint" aria-labelledby="faq-title">
 <div class="wrap faq-wrap">
-${sectionHead("عام سوالات", '<span lang="en" dir="ltr">Mastering Essentials</span> کے بارے میں', "faq-title")}
+${sectionHead('<span lang="en" dir="ltr">Mastering Essentials</span> کے بارے میں', "faq-title")}
 <div class="faq-list">
 ${HOME_FAQ.map(item => `<details><summary>${esc(item.question).replace("Mastering Essentials", '<span lang="en" dir="ltr">Mastering Essentials</span>')}</summary><p>${esc(item.answer)}</p></details>`).join("\n")}
 </div>
 </div>
 </section>
 
-<section class="section section-tint" aria-labelledby="students">
+<section class="section" aria-labelledby="students">
 <div class="wrap">
-${sectionHead("طلبہ اور پیشہ ور افراد کے لیے", "پبلک ہیلتھ اور ہیلتھ کیئر مینجمنٹ، اردو میں", "students")}
+${sectionHead("پبلک ہیلتھ اور ہیلتھ کیئر مینجمنٹ، اردو میں", "students")}
 <div class="paths">
 ${learnPaths.map(p => `<a class="path-card" href="/learn/${p.slug}/">${icon("student", "icon icon-lg")}<strong>${esc(p.title)}</strong><span>${esc(p.description)}</span><span class="more">آغاز کریں ${icon("arrow")}</span></a>`).join("\n")}
 </div>
@@ -650,15 +649,15 @@ ${socialLinks("social social-cta")}
   });
 }
 
-function collectionPage({ path, title, seoTitle = title, roman = "", description, kicker, list, crumbs, ordered = false, featured = [] }) {
+function collectionPage({ path, title, seoTitle = title, roman = "", description, list, crumbs, ordered = false, featured = [] }) {
   const body = `
 <section class="page-head">
 <div class="wrap">
 ${breadcrumbs(crumbs)}
-<p class="kicker">${kicker} · ${urduDigits(list.length)} ویڈیوز</p>
 <h1>${esc(title)}</h1>
 ${roman ? `<p class="roman roman-title" lang="ur-Latn" dir="ltr">${esc(roman)}</p>` : ""}
 <p class="lede">${esc(description)}</p>
+<p class="page-count">${urduDigits(list.length)} ویڈیوز</p>
 </div>
 </section>
 <section class="section section-tight">
@@ -727,11 +726,11 @@ ${v.roman ? `<div class="roman" lang="ur-Latn" dir="ltr"><p class="roman-title">
 <div class="watch-body" dir="auto">${v.guide ? `<p>${esc(v.guide.summary)}</p>` : description}</div>
 ${v.guide ? `<a class="guide-jump" href="#guide">مکمل تحریری رہنما پڑھیں ${icon("arrow")}</a>` : ""}
 ${guide ? `<a class="article-backlink" href="/guides/${guide.slug}/">${icon("student")}<span>${articleOf.has(v.id) ? "یہ ویڈیو اس مکمل رہنما کا حصہ ہے" : "اس بارے میں مکمل رہنما"}: <strong>${esc(guide.title)}</strong></span></a>` : ""}
-<div class="watch-actions">
-<a class="btn" href="${SUBSCRIBE_URL}" target="_blank" rel="noopener" data-event="subscribe_click">سبسکرائب کریں</a>
-<a class="btn btn-ghost" href="${esc(v.youtubeUrl)}" target="_blank" rel="noopener">یوٹیوب پر کھولیں</a>
-</div>
 ${shareBar(watchPath(v.id), v.title)}
+<div class="watch-actions">
+<a class="btn btn-ghost" href="${esc(v.youtubeUrl)}" target="_blank" rel="noopener">یوٹیوب پر کھولیں</a>
+<a class="btn btn-ghost" href="${SUBSCRIBE_URL}" target="_blank" rel="noopener" data-event="subscribe_click">سبسکرائب کریں</a>
+</div>
 <p class="disclaimer">${icon("shield")} یہ عام معلومات ہیں، ڈاکٹر کے مشورے کا متبادل نہیں۔</p>
 </div>
 </div>
@@ -750,7 +749,7 @@ ${v.guide ? `<div class="guide" id="guide">
 </article>
 <section class="section section-tint" aria-labelledby="related">
 <div class="wrap">
-${sectionHead(topic ? esc(topic.title) : "مزید دیکھیں", "یہ ویڈیوز بھی دیکھیں", "related", topic ? { href: `/topics/${topic.slug}/`, label: "پورا موضوع" } : null)}
+${sectionHead("یہ ویڈیوز بھی دیکھیں", "related", topic ? { href: `/topics/${topic.slug}/`, label: "پورا موضوع" } : null)}
 ${videoGrid(related)}
 </div>
 </section>`;
@@ -806,7 +805,7 @@ function articleCards(list) {
   return `<ul class="article-grid">${list.map(a => {
     const cover = byId.get(a.videoIds[0]);
     return `<li><a class="article-card" href="/guides/${a.slug}/">
-<span class="article-thumbs">${a.videoIds.slice(0, 3).map(id => `<img src="${thumb(id)}" alt="" width="480" height="360" loading="lazy">`).join("")}</span>
+<span class="article-thumb"><img src="${cover.poster}" alt="" width="480" height="360" loading="lazy"></span>
 <span class="article-text"><span class="kicker">مکمل رہنما · ${urduDigits(a.videoIds.length)} ویڈیوز</span><strong>${esc(a.title)}</strong><span>${esc(a.summary)}</span></span>
 </a></li>`;
   }).join("\n")}</ul>`;
@@ -816,7 +815,7 @@ function inlineVideo(id) {
   const v = byId.get(id);
   if (!v) return ""; // no longer public
   return `<figure class="inline-video">
-<a class="inline-thumb" href="${watchPath(v.id)}"><img src="${thumb(v.id)}" alt="" width="480" height="360" loading="lazy"></a>
+<a class="inline-thumb" href="${watchPath(v.id)}" tabindex="-1" aria-hidden="true"><img src="${thumb(v.id)}" alt="" width="480" height="360" loading="lazy"></a>
 <figcaption><strong dir="auto">${esc(v.title)}</strong><span dir="ltr">${clock(v.seconds)}</span><a href="${watchPath(v.id)}">${v.guide ? "ویڈیو کا صفحہ اور تحریری رہنما" : "ویڈیو کا صفحہ"} ${icon("arrow")}</a></figcaption>
 </figure>`;
 }
@@ -868,7 +867,7 @@ ${shareBar(path, a.title)}
 </article>
 <section class="section section-tint" aria-labelledby="all-videos">
 <div class="wrap">
-${sectionHead(esc(a.title), "اس رہنما کی تمام ویڈیوز", "all-videos", topic ? { href: `/topics/${topic.slug}/`, label: topic.title } : null)}
+${sectionHead("اس رہنما کی تمام ویڈیوز", "all-videos", topic ? { href: `/topics/${topic.slug}/`, label: topic.title } : null)}
 ${videoGrid(vids)}
 </div>
 </section>`;
@@ -1074,21 +1073,21 @@ pages.set("/", homePage());
 for (const t of healthTopics) {
   const list = t.ids.map(id => byId.get(id)).sort((a, b) => b.published.localeCompare(a.published));
   pages.set(`/topics/${t.slug}/`, collectionPage({
-    path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, roman: t.roman, description: t.description, kicker: "روزمرہ صحت", list,
+    path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, roman: t.roman, description: t.description, list,
     featured: [...articles.values()].filter(a => a.topic === t.slug),
     crumbs: [{ name: "ہوم", path: "/" }, { name: t.title, path: `/topics/${t.slug}/` }]
   }));
 }
 for (const t of studentTopics) {
   pages.set(`/topics/${t.slug}/`, collectionPage({
-    path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, description: t.description, kicker: "طلبہ کے لیے",
+    path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, description: t.description,
     list: t.ids.map(id => byId.get(id)),
     crumbs: [{ name: "ہوم", path: "/" }, { name: "طلبہ کے لیے", path: "/#students" }, { name: t.title, path: `/topics/${t.slug}/` }]
   }));
 }
 for (const p of learnPaths) {
   pages.set(`/learn/${p.slug}/`, collectionPage({
-    path: `/learn/${p.slug}/`, title: p.title, description: p.description, kicker: "ترتیب سے دیکھیں", ordered: true,
+    path: `/learn/${p.slug}/`, title: p.title, description: p.description, ordered: true,
     list: p.ids.map(id => byId.get(id)),
     crumbs: [{ name: "ہوم", path: "/" }, { name: "طلبہ کے لیے", path: "/#students" }, { name: p.title, path: `/learn/${p.slug}/` }]
   }));
