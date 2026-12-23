@@ -2,6 +2,10 @@
 title: گھر میں چھوٹے بچوں کو حادثات سے کیسے بچائیں
 topic: home-safety
 summary: گرم چائے، کھڑکی، نہانے کا پانی، دوائیں، بٹن بیٹری اور گاڑی: گھر کے عام خطروں سے بچوں کو بچانے کے آسان طریقے اور حادثے پر پہلی مدد۔
+published: 2026-10-19
+roman: Ghar mein chhote bachon ko hadsaat se kaise bachayen
+romanSummary: Garam chai, khirki, nahane ka paani, dawaen aur button battery: ghar ke aam khatron se bachon ko bachane ke tareeqe.
+match: بچ.*(جل|گرم|گر |کھڑکی|بیٹری|دوائ|سیڑھی|زہر|پلاسٹک|گاڑی|ڈوب|بھاپ)
 reviewed: 2026-10-19
 sources:
 - NHS – Baby and toddler safety | https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/

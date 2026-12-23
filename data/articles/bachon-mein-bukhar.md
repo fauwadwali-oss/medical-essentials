@@ -2,6 +2,10 @@
 title: بچوں میں بخار: والدین کے لیے مکمل رہنمائی
 topic: children
 summary: بچے کو بخار ہو تو درجہ حرارت کیسے ناپیں، گھر میں کیا کریں، دوا محفوظ کیسے دیں، ڈینگی میں کیا دیکھیں اور کب فوراً ہسپتال جائیں، سب آسان اردو میں۔
+published: 2026-10-19
+roman: Bachon mein bukhar: walidain ke liye mukammal rehnumai
+romanSummary: Bache ka darja-e-hararat kaise napen, ghar mein kya karen, dawa mehfooz kaise dein aur kab foran hospital jayen.
+match: بچ.*بخار|بخار.*بچ
 reviewed: 2026-10-19
 sources:
 - NHS – High temperature (fever) in children | https://www.nhs.uk/conditions/fever-in-children/

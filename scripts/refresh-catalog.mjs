@@ -4,9 +4,11 @@
 //
 // New uploads get their track from data/category-review.json when reviewed there,
 // otherwise HEALTH (everything the channel publishes now is everyday health).
-// New HEALTH videos show up in "latest" and the library straight away; add them to
-// a topic in data/health-topics.json to place them on a topic page.
+// New videos listed in data/upcoming.json (keyed by their exact YouTube title) get their
+// topic, readable address and Roman Urdu text from there on the day they go public.
+// Anything else still shows up in "latest" and the library, without a topic.
 import { readFile, writeFile } from "node:fs/promises";
+import { cleanTitle } from "./titles.mjs";
 
 const CHANNEL_ID = process.env.CHANNEL_ID || "UC8Ux9uG3hYIjKdym7mD-8GA";
 const API = "https://www.googleapis.com/youtube/v3";
@@ -66,6 +68,12 @@ do {
   pageToken = page.nextPageToken || "";
 } while (pageToken);
 
+// YouTube's uploads list sometimes leaves out a video that is still public, so ask about
+// every video we already had. Private and deleted ones are dropped in step 2.
+const catalog = JSON.parse(await readFile("data/shorts.json", "utf8"));
+const known = Object.keys(JSON.parse(await readFile("data/video-slugs.json", "utf8")));
+for (const id of new Set([...catalog.shorts.map(v => v.youtube_id), ...known])) if (!ids.includes(id)) ids.push(id);
+
 // 2. Details for each.
 const meta = {};
 for (let i = 0; i < ids.length; i += 50) {
@@ -90,7 +98,6 @@ for (let i = 0; i < ids.length; i += 50) {
 }
 
 // 3. Merge into the catalog.
-const catalog = JSON.parse(await readFile("data/shorts.json", "utf8"));
 const review = JSON.parse(await readFile("data/category-review.json", "utf8")).videos;
 const previous = new Map(catalog.shorts.map(v => [v.youtube_id, v]));
 const videos = Object.entries(meta)
@@ -113,6 +120,8 @@ const videos = Object.entries(meta)
 
 const added = videos.filter(v => !previous.has(v.youtube_id));
 const removed = [...previous.keys()].filter(id => !meta[id]);
+// A handful going private is normal; dozens at once means YouTube sent us a partial list.
+if (removed.length > 20) throw new Error(`${removed.length} videos vanished at once; not saving the catalog. Check the channel, then rerun.`);
 
 await writeFile("data/shorts.json", JSON.stringify({
   exported_at: new Date().toISOString(),
@@ -130,6 +139,37 @@ const metaOut = Object.fromEntries(Object.entries(meta).map(([id, m]) => [id, {
   description: m.description
 }]));
 await writeFile("data/video-meta.json", JSON.stringify(metaOut, null, 1) + "\n");
+
+// 4. Sort the videos we already prepared for.
+const save = (path, data, indent) => writeFile(path, JSON.stringify(data, null, indent) + "\n");
+const upcoming = JSON.parse(await readFile("data/upcoming.json", "utf8"));
+const slugs = JSON.parse(await readFile("data/video-slugs.json", "utf8"));
+const topics = JSON.parse(await readFile("data/health-topics.json", "utf8"));
+// Emoji, hashtags and punctuation often change between planning and posting; letters don't.
+const key = title => cleanTitle(title).normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "");
+const planned = new Map(Object.keys(upcoming).map(title => [key(title), title]));
+const taken = new Set(Object.values(slugs).map(s => s.slug));
+let sorted = 0;
+for (const v of videos) {
+  const title = planned.get(key(v.title));
+  if (!title || !upcoming[title] || slugs[v.youtube_id]) continue;
+  const { topic: name, ...entry } = upcoming[title];
+  const topic = topics.find(t => t.slug === name);
+  if (!topic || taken.has(entry.slug)) { console.warn(`::warning::upcoming.json: bad topic or used slug for ${title}`); continue; }
+  slugs[v.youtube_id] = entry;
+  taken.add(entry.slug);
+  if (!topics.some(t => t.ids.includes(v.youtube_id))) topic.ids.push(v.youtube_id);
+  delete upcoming[title];
+  sorted++;
+}
+if (sorted) {
+  await save("data/video-slugs.json", slugs, 1);
+  await save("data/health-topics.json", topics, 2);
+  await save("data/upcoming.json", upcoming, 1);
+}
+const unsorted = videos.filter(v => !slugs[v.youtube_id]);
+if (unsorted.length) console.warn(`::warning::${unsorted.length} videos still need a topic, slug and Roman Urdu: ${unsorted.map(v => v.youtube_id).join(" ")}`);
+console.log(`Sorted ${sorted} new videos from upcoming.json; ${Object.keys(upcoming).length} still to come.`);
 
 console.log(`Catalog: ${videos.length} videos, ${added.length} new, ${removed.length} no longer public.`);
 for (const v of added) console.log(`  + ${v.youtube_id} ${v.track} ${v.title}`);

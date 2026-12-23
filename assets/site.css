@@ -177,7 +177,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .vrail .vcard { scroll-snap-align: start; }
 
 /* promise */
-.promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.promise { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .promise li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .promise .icon { color: var(--brand); margin-bottom: 8px; }
 .promise h3 { font-size: 19px; }

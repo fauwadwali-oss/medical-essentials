@@ -97,6 +97,48 @@ document.querySelectorAll(".share").forEach(bar => {
 document.querySelectorAll("[data-event]").forEach(el =>
   el.addEventListener("click", () => track(el.dataset.event, { link_url: el.href || "" })));
 
+// Words people use for the same thing, in Urdu, Roman Urdu and English. Searching for any one
+// of a group finds titles that use any other.
+const SAME = [
+  ["شوگر", "ذیابیطس", "ذیابطیس", "sugar", "diabetes", "diabetic", "ziabetes", "zayabetes", "hba1c"],
+  ["بلڈ پریشر", "بی پی", "فشار خون", "blood pressure", "bp", "hypertension"],
+  ["بخار", "bukhar", "bukhaar", "fever"],
+  ["کھانسی", "khansi", "cough"],
+  ["نزلہ", "نزلے", "زکام", "فلو", "nazla", "nazle", "zukam", "flu", "cold"],
+  ["دمہ", "دمے", "dama", "dame", "asthma", "inhaler", "انہیلر"],
+  ["دل", "dil", "heart"],
+  ["فالج", "falij", "stroke"],
+  ["گردہ", "گردے", "گردوں", "gurda", "gurde", "gurdon", "kidney", "kidneys"],
+  ["بچہ", "بچے", "بچوں", "bacha", "bache", "bachay", "bachon", "child", "children", "kids", "baby"],
+  ["حمل", "حاملہ", "hamal", "hamla", "pregnancy", "pregnant"],
+  ["ماہواری", "mahwari", "period", "periods"],
+  ["ٹیکہ", "ٹیکے", "ٹیکوں", "ویکسین", "teeka", "teekay", "teekon", "vaccine", "vaccines", "vaccination"],
+  ["دوا", "دوائی", "دوائیں", "دواؤں", "ادویات", "dawa", "dawai", "dawaen", "dawaon", "medicine", "medicines", "medication"],
+  ["اینٹی بائیوٹک", "antibiotic", "antibiotics"],
+  ["دست", "اسہال", "ڈائریا", "dast", "ishal", "diarrhea", "diarrhoea"],
+  ["قبض", "qabz", "constipation"],
+  ["وزن", "موٹاپا", "wazan", "motapa", "weight", "obesity"],
+  ["نیند", "neend", "sleep", "insomnia"],
+  ["کمر", "kamar", "back"],
+  ["دانت", "دانتوں", "daant", "daanton", "teeth", "tooth", "dental"],
+  ["آنکھ", "آنکھیں", "آنکھوں", "aankh", "aankhen", "ankh", "eye", "eyes"],
+  ["کان", "kaan", "ear", "ears"],
+  ["خون کی کمی", "khoon ki kami", "anemia", "anaemia"],
+  ["ڈینگی", "dengue"],
+  ["ٹائیفائیڈ", "typhoid"],
+  ["خسرہ", "خسرے", "khasra", "khasre", "measles"],
+  ["کولیسٹرول", "cholesterol"],
+  ["اسموگ", "سموگ", "smog", "آلودگی", "pollution"],
+  ["چینی", "cheeni", "chini"],
+  ["نمک", "namak", "salt"],
+  ["پانی", "paani", "pani", "water"],
+  ["جلنا", "جل جائے", "جلنے", "jalna", "jalne", "burn", "burns"],
+  ["وٹامن", "vitamin", "vitamins"]
+];
+
+// Small joining words that say nothing about the topic: "bachon ka bukhar" means bachon + bukhar.
+const FILLER = new Set("کا کی کے کو میں سے پر اور یا کیا ہے ہو ہیں تو نہ ka ki ke ko mein men me main se par aur ya kya hai ho hain to na the a an of in for and to is what how".split(" "));
+
 // Library: search, topic filters, sort, paging. Cards are pre-rendered so crawlers and
 // no-JS visitors still get every link; this only hides and reorders them.
 const grid = document.querySelector("#library-grid");
@@ -108,14 +150,32 @@ if (grid) {
   const more = document.querySelector("#library-more");
   const status = document.querySelector("#library-status");
   const empty = document.querySelector("#library-empty");
+  const guides = document.querySelector("#library-guides");
   const chips = [...document.querySelectorAll("[data-filter]")];
   const params = new URLSearchParams(location.search);
   const normalize = s => s.normalize("NFKC").toLocaleLowerCase()
-    .replace(/[ً-ٰٟـ]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ه/g, "ہ").trim();
+    .replace(/[ً-ٰٟـ]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ه/g, "ہ").replace(/[\u200b-\u200f]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u").trim();
+  const groups = SAME.map(g => [...new Set(g.map(normalize))]);
+  // A title carries a tag for every group it mentions; a searched word is swapped for its tag.
+  const index = el => {
+    const text = ` ${normalize(`${el.dataset.title} ${el.dataset.roman || ""}`)} `;
+    return text + groups.map((g, i) => g.some(t => text.includes(` ${t} `)) ? `#${i}#` : "").join("");
+  };
+  const query = value => {
+    let text = ` ${normalize(value)} `;
+    groups.forEach((g, i) => {
+      for (const t of g) text = text.replaceAll(` ${t} `, ` #${i}# `);
+    });
+    const words = text.split(" ").filter(Boolean);
+    const useful = words.filter(w => !FILLER.has(w));
+    return useful.length ? useful : words;
+  };
   const urdu = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   let filter = "all";
   let limit = PAGE;
   let searchTimer;
+  const text = new Map([...cards, ...guides.children].map(el => [el, index(el)]));
 
   input.value = params.get("q") || "";
   if (params.get("sort") === "popular") sort.value = "popular";
@@ -123,7 +183,8 @@ if (grid) {
   if (wanted && chips.some(c => c.dataset.filter === `topic:${wanted}`)) filter = `topic:${wanted}`;
 
   function apply() {
-    const words = normalize(input.value).split(/\s+/).filter(Boolean);
+    const words = query(input.value);
+    const found = el => words.every(w => text.get(el).includes(w));
     const [kind, value] = filter.split(":");
     const order = sort.value === "popular"
       ? [...cards].sort((a, b) => b.dataset.views - a.dataset.views)
@@ -131,15 +192,20 @@ if (grid) {
     const matches = order.filter(card => {
       if (kind === "topic" && card.dataset.topic !== value) return false;
       if (kind === "track" && card.dataset.track !== value) return false;
-      const title = normalize(`${card.dataset.title} ${card.dataset.roman || ""}`);
-      return words.every(w => title.includes(w));
+      return found(card);
     });
+    let guideCount = 0;
+    for (const el of guides.children) {
+      el.hidden = !words.length || !found(el);
+      if (!el.hidden) guideCount++;
+    }
+    guides.hidden = !guideCount;
     const visible = new Set(matches.slice(0, limit));
     grid.append(...order);
     cards.forEach(card => { card.hidden = !visible.has(card); });
     chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
-    status.textContent = `${urdu(matches.length)} ویڈیوز`;
-    empty.hidden = matches.length > 0;
+    status.textContent = `${urdu(matches.length)} ویڈیوز${guideCount ? ` اور ${urdu(guideCount)} مکمل رہنما` : ""}`;
+    empty.hidden = matches.length + guideCount > 0;
     more.hidden = matches.length <= limit;
   }
 

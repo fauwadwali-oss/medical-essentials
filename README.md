@@ -12,7 +12,8 @@ A static site with no database and no runtime costs. Everything is generated fro
 | --- | --- | --- |
 | `data/shorts.json` | Every public video: id, title, track, format, date, duration | `scripts/refresh-catalog.mjs` |
 | `data/video-meta.json` | Description, views, date, duration per video | `scripts/refresh-catalog.mjs` |
-| `data/health-topics.json` | Everyday-health topics and which videos belong to each | by hand |
+| `data/health-topics.json` | Everyday-health topics and which videos belong to each | by hand, plus `refresh-catalog.mjs` |
+| `data/upcoming.json` | Topic, slug and Roman Urdu for scheduled videos, keyed by YouTube title | by hand, one batch at a time |
 | `data/learning.json` | Student topics (MPH, MHA/MBA) and the two ordered starter paths | by hand |
 | `data/category-review.json` | Reviewed track (HEALTH / MPH / MHA_MBA) for older videos | by hand |
 | `data/video-slugs.json` | Readable URL slug per video, plus Roman Urdu title and summary for health videos, and an optional `title` that replaces a broken YouTube title | by hand |
@@ -46,12 +47,16 @@ python3 -m http.server 8799 --directory dist
 
 It needs either `YOUTUBE_API_KEY`, or the OAuth trio `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, as GitHub secrets.
 
-New uploads default to the HEALTH track and appear in "latest" and the library immediately. To put a new video on a topic page, add its id to the right topic in `data/health-topics.json`. The build prints any health videos that have no topic yet.
+New uploads default to the HEALTH track. When a video goes public, the job looks up its YouTube title in `data/upcoming.json` and moves the prepared topic, slug and Roman Urdu text into `health-topics.json` and `video-slugs.json`. **When you schedule a new batch, add its titles to `data/upcoming.json`**: `"exact YouTube title": { "topic", "slug", "roman", "romanSummary" }`. Videos that were not prepared still appear in "latest" and the library, and the job lists them as a warning.
 
-Each new video also needs, when you have a minute:
+A video that is no longer public is left out of the site, and its old address goes to its topic. It returns by itself if it is made public again. If more than 20 vanish at once the job stops without saving.
 
-- **A slug** in `data/video-slugs.json`: Roman Urdu for health videos (`bachon-ka-bukhar`), English for student lessons. Health entries also get `roman` (the title in Roman Urdu) and `romanSummary` (one or two sentences that say only what the video and its description say). **Never change a slug once it is live**: the old address would break. The build prints videos without a slug.
-- **A share card**: `node scripts/make-share-cards.mjs` draws the missing ones (Mac only: headless Chrome plus `sips`), then commit `assets/og/`. Until then the page uses the YouTube thumbnail as its preview.
+For a video that was not prepared, add by hand:
+
+- **A topic**: its id in the right list in `data/health-topics.json`.
+- **A slug** in `data/video-slugs.json`: Roman Urdu for health videos (`bachon-ka-bukhar`), English for student lessons. Health entries also get `roman` (the title in Roman Urdu) and `romanSummary` (one or two sentences that say only what the video and its description say). **Never change a slug once it is live**: the old address would break.
+
+Every new video also needs **a share card**: `node scripts/make-share-cards.mjs` draws the missing ones (Mac only: headless Chrome plus `sips`), then commit `assets/og/`. Until then the page uses the YouTube thumbnail as its preview.
 
 ## Deployment
 

@@ -67,7 +67,9 @@ for p, page in pages.items():
 catalog = json.loads((root / 'data/shorts.json').read_text())['shorts']
 slug_info = json.loads((root.parent / 'data/video-slugs.json').read_text())
 slugs = {k: v['slug'] for k, v in slug_info.items()}
-dupes = {k: v['duplicateOf'] for k, v in slug_info.items() if v.get('duplicateOf')}
+public = {v['youtube_id'] for v in catalog}
+# Videos that are no longer public have no page, so a copy of one is a normal page.
+dupes = {k: v['duplicateOf'] for k, v in slug_info.items() if v.get('duplicateOf') and k in public and v['duplicateOf'] in public}
 redirects = (root / '_redirects').read_text()
 rules = [l for l in redirects.splitlines() if l.strip() and not l.lstrip().startswith('#')]
 # Pages treats every rule after the first dynamic one as dynamic (limit 100, extras ignored).

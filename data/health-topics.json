@@ -2,6 +2,8 @@
   {
     "slug": "children",
     "title": "بچوں کی صحت",
+    "roman": "Bachon ki sehat",
+    "seoTitle": "بچوں کی صحت: بخار، ٹیکے، نیند اور خوراک پر اردو ویڈیوز",
     "description": "بچوں کی نشوونما، سماعت، نظر، نیند، ٹیکے اور اسکول سے جڑی صحت کی باتیں۔",
     "ids": [
       "X9l4GyjNB4A",
@@ -25,12 +27,23 @@
       "FXMKLUYRERY",
       "BBtYjKz6WF8",
       "fIh0js0jRJQ",
-      "NDkexG5BAMo"
+      "NDkexG5BAMo",
+      "GeZJ1bnzeZU",
+      "ZeFiETkQ5Zo",
+      "1Fo6H8a20Us",
+      "byXkvniG7Lo",
+      "yNUskHv9_hA",
+      "soeyFJ3h0V8",
+      "8lUZo_oHZQ4",
+      "MMgxpaIlrjY",
+      "klsSS_FmrRs",
+      "pLXvwyAo7hg"
     ]
   },
   {
     "slug": "medicines",
     "title": "دوا کا درست استعمال",
+    "roman": "Dawa ka durust istemal",
     "description": "خوراک، تاریخ، شربت کی پیمائش، جڑی بوٹیاں اور دوا کے بارے میں فارماسسٹ سے کیا پوچھیں۔",
     "ids": [
       "fQMqBGHcmnk",
@@ -50,12 +63,33 @@
       "HK4-F_HAEo8",
       "deMdQuWaO60",
       "7mlNMWdb5AI",
-      "1I2Pw9qjo8U"
+      "1I2Pw9qjo8U",
+      "UXRXQr0llYc",
+      "KOtzQlNaZE4",
+      "9jIPCuZH980",
+      "W29vgZXRC9Q",
+      "HU8FFMcIhLk",
+      "1SSu3BZgN-g",
+      "IPgh13lPtt4",
+      "FvgCV0ev2OE",
+      "iFHDdT3qsUk",
+      "FYogC3cba7E",
+      "LfFjF9PB18s",
+      "hb1X68mY8S8",
+      "zByOho4G-s4",
+      "hlAic28rnQU",
+      "3zXR0PGTs5s",
+      "G64AUj2MQe4",
+      "euSfEnNJ3KM",
+      "eg5YJSmSPsI",
+      "GKvMYUDFh_M",
+      "zinixx_fFPk"
     ]
   },
   {
     "slug": "food",
     "title": "کھانا اور غذائیت",
+    "roman": "Khana aur ghizaiyat",
     "description": "متوازن پلیٹ، چینی، پروٹین، ریشہ اور کھانے کو محفوظ رکھنے کے آسان طریقے۔",
     "ids": [
       "M8lHkkSZZ3k",
@@ -74,12 +108,27 @@
       "68R6beDXaVw",
       "xBKn7ORB4NM",
       "dLANqmzvEOo",
-      "jg0g5la71l8"
+      "jg0g5la71l8",
+      "Bkdc95dgk1Q",
+      "m6YCYhkpEck",
+      "FUCSDYA7I44",
+      "QNy0Mj060ug",
+      "rc5WyhAFKdA",
+      "Z4PgGNki2Rg",
+      "gPvCv1NT7tU",
+      "_GJjYVsV_Vc",
+      "AzWwqk1h_TQ",
+      "9oJdKXwjqk8",
+      "k26yv7CWJaE",
+      "dCILvMPWuNQ",
+      "CtIsmwhdMEU",
+      "hlkaK_PVXUc"
     ]
   },
   {
     "slug": "home-safety",
     "title": "گھر میں حفاظت اور ابتدائی امداد",
+    "roman": "Ghar mein hifazat aur first aid",
     "description": "گھریلو حادثات سے بچاؤ، اور گلا بند ہونے، جلنے یا نکسیر جیسی صورت میں پہلا قدم۔",
     "ids": [
       "ghRU5330ONA",
@@ -98,12 +147,37 @@
       "mgjsaTj6Hew",
       "ibpjL0encG4",
       "KFOEEZ57WgI",
-      "U9yQ5qlt4ik"
+      "U9yQ5qlt4ik",
+      "YAEwAUUJpYY",
+      "4DGsaWlU0Lk",
+      "Cqk5MIPiNeE",
+      "02itLnfGbIQ",
+      "3wVW8fDdeAI",
+      "AOcYeC9NlCQ",
+      "jKI3qocf0T0",
+      "xubXEmBub5g",
+      "oemV0PkDknc",
+      "TSVKXcwiyFE",
+      "5WAyyHVwccA",
+      "c2HYPzvE16Y",
+      "4vR-7kgDzYo",
+      "gZ6UpaLUiVw",
+      "OZYv18QWSyA",
+      "ndidhBzHfOM",
+      "Y7L5r2QQOME",
+      "yO5zIdEsb8Q",
+      "iA5LUqGFU1o",
+      "J9b0UdKuLL0",
+      "rSmc07LgWCg",
+      "5wxLgB7QCWk",
+      "D-cRFee3TN0",
+      "LJz_KsS-hPY"
     ]
   },
   {
     "slug": "conditions",
     "title": "عام بیماریاں اور علامات",
+    "roman": "Aam bimariyan aur alamaat",
     "description": "بلڈ پریشر، شوگر، ڈینگی، کھانسی، دل اور گردوں کی بیماریوں کو بروقت پہچانیں۔",
     "ids": [
       "6gVaxlcjpDI",
@@ -125,12 +199,34 @@
       "zrRsE1WTVwY",
       "uBwdgCDEACs",
       "bvvbPOFgpxc",
-      "Jn4CKrgVg14"
+      "Jn4CKrgVg14",
+      "9_bUoEBXjxQ",
+      "RmrbRKzGI38",
+      "9mH0gcTQZjo",
+      "si9OJD8mqzw",
+      "wmkfB_KSJN0",
+      "3Icogef-p08",
+      "zjWj6XbzHRk",
+      "cr9z6kR4oCk",
+      "bjRNTlQXTrI",
+      "MdiwMPmIgSo",
+      "-Epk1_8lxDw",
+      "mQRs2ZYI-ik",
+      "G0yxfMdL1QI",
+      "Mef7SK3nCvE",
+      "-z67wBhG0-Q",
+      "Yopx2AkxuuQ",
+      "33U96yUsxs0",
+      "vHVMj3d1KAQ",
+      "MDGuQi6-lA8",
+      "PV2loyvc0PU",
+      "yrn6ObNnUxE"
     ]
   },
   {
     "slug": "body-habits",
     "title": "جسم، ورزش اور نیند",
+    "roman": "Jism, warzish aur neend",
     "description": "گردن، کمر، گھٹنے، آنکھیں، دانت اور نیند: روزمرہ عادتیں جو فرق ڈالتی ہیں۔",
     "ids": [
       "1ys5ChXQGXA",
@@ -152,12 +248,27 @@
       "Bzq5RbcJD3w",
       "_1esKxhIhMg",
       "j1pkyaijZLc",
-      "FpEUEko1hzE"
+      "FpEUEko1hzE",
+      "CWfFzoBm_Yk",
+      "7ukbb3nY_Ks",
+      "LsTvi9c6XQo",
+      "kmuk-AHlh7k",
+      "xTX3zQ7V1a0",
+      "Uuy2qjJ87y0",
+      "tcrEm8Tjbwo",
+      "xY7vnFGwOfs",
+      "31B_aTIUHDk",
+      "AOfcbqOFSv0",
+      "RsShr-X49Wo",
+      "iNyxXB8U3lU",
+      "uCbNuLuK3G4",
+      "faeErrC7-Qk"
     ]
   },
   {
     "slug": "air-water-heat",
     "title": "ہوا، پانی اور گرمی",
+    "roman": "Hawa, paani aur garmi",
     "description": "اسموگ، دھواں، شدید گرمی اور پینے کا پانی: ماحول سے صحت کو بچانے کے طریقے۔",
     "ids": [
       "7MTx1stScN4",
@@ -168,12 +279,23 @@
       "qGeQo1RTy5Q",
       "3NDaLtXyBzA",
       "7Wb2ZB4pjWM",
-      "Aj0wbZ7dY6Q"
+      "Aj0wbZ7dY6Q",
+      "Ls9JZwisRhM",
+      "SGdrG2tRO5M",
+      "KE8XFMJCBJk",
+      "ujtLdbmlXRY",
+      "7nXUjwTf_rY",
+      "Rz9-c8HOSOE",
+      "w6sKidWBZLc",
+      "7StJu8zuYp8",
+      "NmjpIHk4Imk",
+      "5JyrqBg0vOo"
     ]
   },
   {
     "slug": "health-sense",
     "title": "صحت کی معلومات کو سمجھیں",
+    "roman": "Sehat ki maloomat ko samjhen",
     "description": "رپورٹ، خبر اور فارورڈ میسج کو کیسے پرکھیں، اور ڈاکٹر کے پاس کیسے تیار جائیں۔",
     "ids": [
       "xjK5_PGtUEY",
@@ -181,7 +303,24 @@
       "A0BgF1Rkxwg",
       "StTqSVt5x70",
       "4kRTih2Ju94",
-      "Gk8qB7oDns8"
+      "Gk8qB7oDns8",
+      "OjgiI-io1fw",
+      "bcuTnDQDoIk",
+      "GapKwbBPiSQ",
+      "U7XZHctT-Oc",
+      "3RylQKFM2Fc",
+      "qhLVgeh8K0c",
+      "dtszQ59Imto",
+      "ws6lAdfL4rk",
+      "CSnKktvQH24",
+      "LuhB8qFU3-M",
+      "eOXe0a4A-K4",
+      "yQaQllwhdXo",
+      "V5GdMXttzKg",
+      "qISRJ6ffmFs",
+      "W8ejZ0G9-rA",
+      "1xwZarZ3yaY",
+      "yQ93pJ1qi1o"
     ]
   }
 ]

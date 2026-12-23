@@ -38,22 +38,35 @@ const learning = await readJson("data/learning.json");
 // A slug is permanent once published: the old /videos/<id>/ URL 301s to it.
 const slugInfo = await readJson("data/video-slugs.json");
 const slugOf = new Map();
+// Videos the hand-kept files know but YouTube no longer lists (deleted, private or unlisted).
+// They are left out of the site and their old address goes to their topic, so one removed
+// video cannot stop the daily refresh. They come back by themselves if made public again.
+const review = (await readJson("data/category-review.json")).videos;
+const gone = new Set();
+const isGone = id => {
+  if (shorts.some(v => v.youtube_id === id)) return false;
+  if (!slugInfo[id] && !review[id]) return false; // never seen: a typo, and the callers throw
+  gone.add(id);
+  return true;
+};
 {
   const ids = new Set(shorts.map(v => v.youtube_id));
   const seen = new Set();
   for (const [id, s] of Object.entries(slugInfo)) {
-    if (!ids.has(id)) throw new Error(`video-slugs.json: unknown video ${id}`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.slug || "") || s.slug.length > 80) throw new Error(`video-slugs.json: bad slug "${s.slug}" for ${id}`);
     // 11 characters could be read as a YouTube id, so /videos/<11 chars>/ stays reserved for ids.
     if (seen.has(s.slug) || s.slug.length === 11) throw new Error(`video-slugs.json: slug "${s.slug}" is taken or looks like a video id`);
     if (!s.roman !== !s.romanSummary) throw new Error(`video-slugs.json: ${id} needs both roman and romanSummary, or neither`);
     seen.add(s.slug);
+    if (isGone(id)) continue;
     slugOf.set(id, s.slug);
   }
   // duplicateOf: the same video uploaded twice. The copy keeps its page but canonicals to
   // the original, stays out of the sitemap and is not listed anywhere on the site.
   for (const [id, s] of Object.entries(slugInfo)) {
-    if (!s.duplicateOf) continue;
+    if (!s.duplicateOf || gone.has(id)) continue;
+    // The original is gone: the copy becomes a normal page.
+    if (isGone(s.duplicateOf)) { delete s.duplicateOf; continue; }
     if (s.duplicateOf === id || !ids.has(s.duplicateOf)) throw new Error(`video-slugs.json: ${id} duplicateOf unknown video ${s.duplicateOf}`);
     if (slugInfo[s.duplicateOf]?.duplicateOf) throw new Error(`video-slugs.json: ${id} duplicateOf ${s.duplicateOf}, which is itself a duplicate`);
   }
@@ -185,6 +198,11 @@ const plainSummary = blocks => blocks.map(b => b.text || b.list.join("، ")).joi
 
 const studentTopics = learning.filter(c => c.kind === "topics" && c.slug !== "everyday-health");
 const learnPaths = learning.filter(c => c.kind === "learn");
+const goneTopic = new Map();
+for (const c of [...healthTopics, ...learning]) {
+  for (const id of c.ids) if (isGone(id) && !goneTopic.has(id) && c.kind !== "learn" && c.slug !== "everyday-health") goneTopic.set(id, c.slug);
+  c.ids = c.ids.filter(id => !gone.has(id));
+}
 const topicOf = new Map();
 for (const topic of healthTopics) for (const id of topic.ids) topicOf.set(id, topic);
 for (const topic of studentTopics) for (const id of topic.ids) if (!topicOf.has(id)) topicOf.set(id, topic);
@@ -222,10 +240,12 @@ const listed = videos.filter(v => !v.duplicateOf);
 const health = listed.filter(v => v.track === "HEALTH");
 const popular = [...health].sort((a, b) => b.views - a.views);
 
-for (const id of guides.keys()) if (!byId.has(id)) throw new Error(`data/guides/${id}.md has no matching video`);
+for (const id of guides.keys()) if (!byId.has(id) && !isGone(id)) throw new Error(`data/guides/${id}.md has no matching video`);
 const articleOf = new Map();
 for (const a of articles.values()) {
   if (!healthTopics.some(t => t.slug === a.topic)) throw new Error(`articles/${a.slug}.md: unknown topic ${a.topic}`);
+  a.videoIds = a.videoIds.filter(id => !isGone(id));
+  if (!a.videoIds.length) throw new Error(`articles/${a.slug}.md: none of its videos are public`);
   for (const id of a.videoIds) {
     if (!byId.has(id)) throw new Error(`articles/${a.slug}.md embeds unknown video ${id}`);
     if (!articleOf.has(id)) articleOf.set(id, a);
@@ -235,6 +255,10 @@ for (const c of [...healthTopics, ...learning]) {
   for (const id of c.ids) if (!byId.has(id)) throw new Error(`${c.slug} lists unknown video ${id}`);
   c.ids = c.ids.filter(id => !byId.get(id).duplicateOf);
 }
+
+// Guide for a video that is about the same subject but not embedded in it: the "match" line
+// in the guide's front matter is a pattern tested against the video title.
+const guideFor = v => articleOf.get(v.id) || (v.track === "HEALTH" && [...articles.values()].find(a => a.match && new RegExp(a.match).test(v.title))) || null;
 
 const assetVersion = createHash("sha1")
   .update(await readFile("assets/site.css")).update(await readFile("assets/site.js"))
@@ -258,6 +282,7 @@ const ICONS = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   arrow: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
   play: '<path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z" fill="currentColor" stroke="none"/>',
 };
 const icon = (name, cls = "icon") =>
@@ -418,6 +443,7 @@ ${socialLinks("social")}
 <h2>مزید</h2>
 <ul>
 <li><a href="/videos/">تمام ویڈیوز</a></li>
+${[...articles.values()].map(a => `<li><a href="/guides/${a.slug}/">${esc(a.title.split(":")[0])}</a></li>`).join("\n")}
 <li><a href="/learn/mph/">پبلک ہیلتھ: آغاز</a></li>
 <li><a href="/learn/mhamba/">ہیلتھ کیئر مینجمنٹ: آغاز</a></li>
 <li><a href="${CHANNEL_URL}" target="_blank" rel="noopener">یوٹیوب چینل</a></li>
@@ -428,6 +454,7 @@ ${socialLinks("social")}
 </div>
 <div class="wrap footer-note">
 <p>${icon("shield")} یہ ویڈیوز عام معلومات کے لیے ہیں، ڈاکٹر کے مشورے کا متبادل نہیں۔ ہنگامی صورت میں فوراً قریبی ہسپتال جائیں۔</p>
+<p>ویڈیوز کی تصاویر <span lang="en" dir="ltr">AI</span> (مصنوعی ذہانت) سے بنائی جاتی ہیں، اصل لوگوں یا مریضوں کی نہیں ہیں۔</p>
 <p>© ${year} <span lang="en" dir="ltr">Mastering Essentials</span> · <a href="https://nusratwaliventures.com"><span lang="en" dir="ltr">Nusrat Wali Ventures</span> کا حصہ</a></p>
 </div>
 </footer>`;
@@ -554,6 +581,7 @@ ${sectionHead("ہمارا طریقہ", "ہم یہ ویڈیوز کیسے بنات
 <li>${icon("shield", "icon icon-lg")}<h3>معتبر ذرائع</h3><p>مواد تیار کرتے وقت عالمی ادارۂ صحت اور سرکاری صحت اداروں جیسے معتبر ذرائع دیکھے جاتے ہیں۔ جہاں دستیاب ہوں، حوالے تحریری رہنما یا ویڈیو کی تفصیل میں شامل کیے جاتے ہیں۔</p></li>
 <li>${icon("chat", "icon icon-lg")}<h3>صاف اردو</h3><p>مشکل طبی الفاظ کے بجائے وہ زبان جو گھر میں بولی جاتی ہے، تاکہ ہر عمر کے لوگ سمجھ سکیں۔</p></li>
 <li>${icon("clock", "icon icon-lg")}<h3>ایک منٹ سے کم</h3><p>ایک ویڈیو، ایک بات۔ جو آج ہی گھر میں آزمائی جا سکے۔</p></li>
+<li>${icon("image", "icon icon-lg")}<h3>تصاویر <span lang="en" dir="ltr">AI</span> سے بنتی ہیں</h3><p>ویڈیوز میں نظر آنے والے لوگ اور مناظر مصنوعی ذہانت سے بنائے جاتے ہیں۔ یہ اصل مریضوں یا ڈاکٹروں کی تصاویر نہیں ہیں۔</p></li>
 </ul>
 <div class="editorial-note">
 ${icon("student", "icon icon-lg")}
@@ -622,13 +650,14 @@ ${socialLinks("social social-cta")}
   });
 }
 
-function collectionPage({ path, title, description, kicker, list, crumbs, ordered = false, featured = [] }) {
+function collectionPage({ path, title, seoTitle = title, roman = "", description, kicker, list, crumbs, ordered = false, featured = [] }) {
   const body = `
 <section class="page-head">
 <div class="wrap">
 ${breadcrumbs(crumbs)}
 <p class="kicker">${kicker} · ${urduDigits(list.length)} ویڈیوز</p>
 <h1>${esc(title)}</h1>
+${roman ? `<p class="roman roman-title" lang="ur-Latn" dir="ltr">${esc(roman)}</p>` : ""}
 <p class="lede">${esc(description)}</p>
 </div>
 </section>
@@ -641,7 +670,7 @@ ${ordered
 </div>
 </section>`;
   return page({
-    path, title, description,
+    path, title: seoTitle, description,
     image: list[0]?.poster,
     schema: [
       ORG,
@@ -666,6 +695,7 @@ ${ordered
 
 function watchPage(v) {
   const topic = v.topic;
+  const guide = guideFor(v);
   const crumbs = [{ name: "ہوم", path: "/" }];
   if (topic) crumbs.push({ name: topic.title, path: `/topics/${topic.slug}/` });
   else crumbs.push({ name: "تمام ویڈیوز", path: "/videos/" });
@@ -696,7 +726,7 @@ ${v.roman ? `<div class="roman" lang="ur-Latn" dir="ltr"><p class="roman-title">
 <p class="watch-meta"><time datetime="${v.published.slice(0, 10)}">${urduDate(v.published)}</time> · <span dir="ltr">${clock(v.seconds)}</span></p>
 <div class="watch-body" dir="auto">${v.guide ? `<p>${esc(v.guide.summary)}</p>` : description}</div>
 ${v.guide ? `<a class="guide-jump" href="#guide">مکمل تحریری رہنما پڑھیں ${icon("arrow")}</a>` : ""}
-${articleOf.has(v.id) ? `<a class="article-backlink" href="/guides/${articleOf.get(v.id).slug}/">${icon("student")}<span>یہ ویڈیو اس مکمل رہنما کا حصہ ہے: <strong>${esc(articleOf.get(v.id).title)}</strong></span></a>` : ""}
+${guide ? `<a class="article-backlink" href="/guides/${guide.slug}/">${icon("student")}<span>${articleOf.has(v.id) ? "یہ ویڈیو اس مکمل رہنما کا حصہ ہے" : "اس بارے میں مکمل رہنما"}: <strong>${esc(guide.title)}</strong></span></a>` : ""}
 <div class="watch-actions">
 <a class="btn" href="${SUBSCRIBE_URL}" target="_blank" rel="noopener" data-event="subscribe_click">سبسکرائب کریں</a>
 <a class="btn btn-ghost" href="${esc(v.youtubeUrl)}" target="_blank" rel="noopener">یوٹیوب پر کھولیں</a>
@@ -784,6 +814,7 @@ function articleCards(list) {
 
 function inlineVideo(id) {
   const v = byId.get(id);
+  if (!v) return ""; // no longer public
   return `<figure class="inline-video">
 <a class="inline-thumb" href="${watchPath(v.id)}"><img src="${thumb(v.id)}" alt="" width="480" height="360" loading="lazy"></a>
 <figcaption><strong dir="auto">${esc(v.title)}</strong><span dir="ltr">${clock(v.seconds)}</span><a href="${watchPath(v.id)}">${v.guide ? "ویڈیو کا صفحہ اور تحریری رہنما" : "ویڈیو کا صفحہ"} ${icon("arrow")}</a></figcaption>
@@ -817,6 +848,7 @@ ${breadcrumbs(crumbs)}
 <header class="article-head">
 <p class="kicker">مکمل رہنما · ${urduDigits(minutes)} منٹ مطالعہ · ${urduDigits(vids.length)} ویڈیوز</p>
 <h1>${esc(a.title)}</h1>
+${a.roman ? `<div class="roman" lang="ur-Latn" dir="ltr"><p class="roman-title">${esc(a.roman)}</p><p>${esc(a.romanSummary)}</p></div>` : ""}
 <p class="lede">${esc(a.summary)}</p>
 <p class="byline"><a href="https://fauwadahmed.com/">فواد احمد</a> · <span lang="en" dir="ltr">Mastering Essentials</span> · آخری نظرِ ثانی: <time datetime="${esc(a.reviewed)}">${urduDate(a.reviewed)}</time></p>
 ${shareBar(path, a.title)}
@@ -852,9 +884,10 @@ ${videoGrid(vids)}
         "@type": "Article",
         "@id": `${BASE}${path}#article`,
         headline: a.title,
+        ...(a.roman ? { alternativeHeadline: a.roman } : {}),
         description: a.summary,
         inLanguage: "ur",
-        datePublished: a.reviewed,
+        datePublished: a.published || a.reviewed,
         dateModified: a.reviewed,
         wordCount: a.words,
         image: byId.get(a.videoIds[0]).poster,
@@ -902,7 +935,7 @@ ${breadcrumbs(crumbs)}
 <h1>ویڈیو لائبریری</h1>
 <p class="lede">${urduDigits(listed.length)} مختصر اردو ویڈیوز۔ موضوع چنیں یا تلاش کریں۔</p>
 <div class="library-tools">
-<div class="library-search">${icon("search")}<label class="sr-only" for="library-q">ویڈیو تلاش کریں</label><input id="library-q" type="search" placeholder="عنوان سے تلاش کریں…" autocomplete="off"></div>
+<div class="library-search">${icon("search")}<label class="sr-only" for="library-q">ویڈیو تلاش کریں</label><input id="library-q" type="search" placeholder="مثلاً: بخار، شوگر، blood pressure…" autocomplete="off"></div>
 <label class="sort"><span>ترتیب</span><select id="library-sort"><option value="new">تازہ ترین</option><option value="popular">سب سے زیادہ دیکھی گئی</option></select></label>
 </div>
 <div class="chips filters" role="group" aria-label="موضوع">${filters}</div>
@@ -911,6 +944,7 @@ ${breadcrumbs(crumbs)}
 <section class="section section-tight">
 <div class="wrap">
 <p class="library-status" id="library-status" aria-live="polite"></p>
+<ul class="article-grid" id="library-guides" aria-label="مکمل رہنما" hidden>${[...articles.values()].map(a => `<li data-title="${esc(a.title)}" data-roman="${esc(a.roman || "")}" hidden><a class="article-card" href="/guides/${a.slug}/"><span class="article-text"><span class="kicker">مکمل رہنما</span><strong>${esc(a.title)}</strong><span>${esc(a.summary)}</span></span></a></li>`).join("\n")}</ul>
 <ul class="vgrid" id="library-grid">${ordered.map(({ v, i }) => videoCard(v, { showTopic: true }).replace("<li ", `<li data-order="${i}" data-views="${v.views}" `)).join("\n")}</ul>
 <p class="library-empty" id="library-empty" hidden>کوئی ویڈیو نہیں ملی۔ کوئی اور لفظ آزمائیں۔</p>
 <div class="center"><button class="btn btn-ghost" type="button" id="library-more" hidden>مزید ویڈیوز</button></div>
@@ -1040,14 +1074,14 @@ pages.set("/", homePage());
 for (const t of healthTopics) {
   const list = t.ids.map(id => byId.get(id)).sort((a, b) => b.published.localeCompare(a.published));
   pages.set(`/topics/${t.slug}/`, collectionPage({
-    path: `/topics/${t.slug}/`, title: t.title, description: t.description, kicker: "روزمرہ صحت", list,
+    path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, roman: t.roman, description: t.description, kicker: "روزمرہ صحت", list,
     featured: [...articles.values()].filter(a => a.topic === t.slug),
     crumbs: [{ name: "ہوم", path: "/" }, { name: t.title, path: `/topics/${t.slug}/` }]
   }));
 }
 for (const t of studentTopics) {
   pages.set(`/topics/${t.slug}/`, collectionPage({
-    path: `/topics/${t.slug}/`, title: t.title, description: t.description, kicker: "طلبہ کے لیے",
+    path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, description: t.description, kicker: "طلبہ کے لیے",
     list: t.ids.map(id => byId.get(id)),
     crumbs: [{ name: "ہوم", path: "/" }, { name: "طلبہ کے لیے", path: "/#students" }, { name: t.title, path: `/topics/${t.slug}/` }]
   }));
@@ -1105,10 +1139,16 @@ for (const file of ["robots.txt", "_headers", "CNAME", "480d12e8721d8f08c1cd7f78
 // after the first dynamic one (":slug", "*") against its 100-rule dynamic limit and
 // silently ignores the rest; static rules ahead of them get the 2,000-rule allowance.
 const moved = videos.filter(v => slugOf.has(v.id));
+// 302, not 301: a video that is private today may be public again tomorrow.
+const goneRules = [...gone].flatMap(id => [id, slugInfo[id]?.slug].filter(Boolean).flatMap(seg => {
+  const to = goneTopic.has(id) ? `/topics/${goneTopic.get(id)}/` : "/videos/";
+  return [`/videos/${seg}/ ${to} 302`, `/videos/${seg} ${to} 302`];
+}));
 await writeFile(`${OUT}/_redirects`, `# Generated by build-site.mjs from data/video-slugs.json\n${moved.map(v =>
-  `/videos/${v.id}/ ${watchPath(v.id)} 301\n/videos/${v.id} ${watchPath(v.id)} 301`).join("\n")}\n\n${await readFile("_redirects", "utf8")}`);
+  `/videos/${v.id}/ ${watchPath(v.id)} 301\n/videos/${v.id} ${watchPath(v.id)} 301`).join("\n")}\n${goneRules.join("\n")}\n\n${await readFile("_redirects", "utf8")}`);
 await cp("data/shorts.json", `${OUT}/data/shorts.json`);
 
+if (gone.size) console.warn(`build-site: ${gone.size} videos are no longer public and were left out: ${[...gone].join(" ")}`);
 const unplaced = health.filter(v => !v.topic);
 if (unplaced.length) console.warn(`build-site: ${unplaced.length} health videos have no topic yet (add them to data/health-topics.json): ${unplaced.map(v => v.id).join(" ")}`);
 const noSlug = videos.filter(v => !slugOf.has(v.id));

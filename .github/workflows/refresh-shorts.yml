@@ -44,7 +44,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/shorts.json data/video-meta.json
+          git add data/shorts.json data/video-meta.json data/video-slugs.json data/health-topics.json data/upcoming.json
           git commit -m "Refresh Mastering Essentials catalog"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
