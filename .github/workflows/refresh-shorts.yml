@@ -1,7 +1,7 @@
 name: Refresh Mastering Essentials shorts
 
 # Pulls the channel's public uploads (titles, dates, durations, descriptions) into
-# data/, commits any change, then redeploys. Commits made with GITHUB_TOKEN don't
+# data/, commits any change, then redeploys (always, so dated articles go live). Commits made with GITHUB_TOKEN don't
 # trigger other workflows, so the deploy is called directly.
 on:
   workflow_dispatch:
@@ -51,6 +51,8 @@ jobs:
 
   deploy:
     needs: refresh
-    if: needs.refresh.outputs.changed == 'true'
+    # Every day, even with no new video or a failed YouTube fetch: articles in
+    # data/articles/ go live on their "published" date only when the site is rebuilt.
+    if: ${{ !cancelled() }}
     uses: ./.github/workflows/deploy-cloudflare-pages.yml
     secrets: inherit
