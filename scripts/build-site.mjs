@@ -147,6 +147,7 @@ for (const file of (await readdir("data/articles").catch(() => [])).filter(f => 
   const slug = file.slice(0, -3);
   const a = parseGuide(slug, await readFile(`data/articles/${file}`, "utf8"), "articles");
   if (!a.title || !a.topic) throw new Error(`articles/${file}: needs title and topic`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.published || "")) throw new Error(`articles/${file}: published must be YYYY-MM-DD`);
   a.slug = slug;
   a.videoIds = [...a.markdown.matchAll(/^\[\[video:([\w-]{11})\]\]$/gm)].map(x => x[1]);
   if (!a.videoIds.length) throw new Error(`articles/${file}: embeds no videos`);
@@ -241,16 +242,24 @@ const health = listed.filter(v => v.track === "HEALTH");
 const popular = [...health].sort((a, b) => b.views - a.views);
 
 for (const id of guides.keys()) if (!byId.has(id) && !isGone(id)) throw new Error(`data/guides/${id}.md has no matching video`);
+// Future-dated articles are checked like the rest, then left out until their day in Pakistan.
+// The daily job rebuilds the site, so each one appears on its "published" date.
+// PREVIEW_FUTURE=1 builds them all for a local look; never set it for a deploy.
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+const isDue = a => a.published <= today || process.env.PREVIEW_FUTURE === "1";
 const articleOf = new Map();
-for (const a of articles.values()) {
+for (const a of [...articles.values()].sort((x, y) => x.published.localeCompare(y.published))) {
   if (!healthTopics.some(t => t.slug === a.topic)) throw new Error(`articles/${a.slug}.md: unknown topic ${a.topic}`);
   a.videoIds = a.videoIds.filter(id => !isGone(id));
   if (!a.videoIds.length) throw new Error(`articles/${a.slug}.md: none of its videos are public`);
   for (const id of a.videoIds) {
     if (!byId.has(id)) throw new Error(`articles/${a.slug}.md embeds unknown video ${id}`);
-    if (!articleOf.has(id)) articleOf.set(id, a);
+    if (isDue(a) && !articleOf.has(id)) articleOf.set(id, a);
   }
 }
+const queued = [...articles.values()].filter(a => !isDue(a)).map(a => a.published).sort();
+for (const a of articles.values()) if (!isDue(a)) articles.delete(a.slug);
+const newestArticles = [...articles.values()].sort((a, b) => b.published.localeCompare(a.published));
 for (const c of [...healthTopics, ...learning]) {
   for (const id of c.ids) if (!byId.has(id)) throw new Error(`${c.slug} lists unknown video ${id}`);
   c.ids = c.ids.filter(id => !byId.get(id).duplicateOf);
@@ -444,7 +453,7 @@ ${socialLinks("social")}
 <h2>مزید</h2>
 <ul>
 <li><a href="/videos/">تمام ویڈیوز</a></li>
-${[...articles.values()].map(a => `<li><a href="/guides/${a.slug}/">${esc(a.title.split(":")[0])}</a></li>`).join("\n")}
+${newestArticles.slice(0, 5).map(a => `<li><a href="/guides/${a.slug}/">${esc(a.title.split(":")[0])}</a></li>`).join("\n")}
 <li><a href="/learn/mph/">پبلک ہیلتھ: آغاز</a></li>
 <li><a href="/learn/mhamba/">ہیلتھ کیئر مینجمنٹ: آغاز</a></li>
 <li><a href="${CHANNEL_URL}" target="_blank" rel="noopener">یوٹیوب چینل</a></li>
@@ -556,7 +565,7 @@ ${sectionHead("آپ کس بارے میں جاننا چاہتے ہیں؟", "topic
 ${articles.size ? `<section class="section" aria-labelledby="guides">
 <div class="wrap">
 ${sectionHead("مکمل رہنما", "guides", { href: "/guides/", label: "تمام رہنما" })}
-${articleCards([...articles.values()])}
+${articleCards(newestArticles.slice(0, 6))}
 </div>
 </section>` : ""}
 
@@ -914,7 +923,7 @@ ${breadcrumbs(crumbs)}
 <h1>مکمل رہنما</h1>
 <p class="lede">ایک موضوع، پوری بات۔ ہر رہنما میں متعلقہ مختصر ویڈیوز اور معتبر ذرائع کے حوالے شامل ہیں۔</p>
 </div></section>
-<section class="section section-tight"><div class="wrap">${articleCards([...articles.values()])}</div></section>`
+<section class="section section-tight"><div class="wrap">${articleCards(newestArticles)}</div></section>`
   });
 }
 
@@ -943,7 +952,7 @@ ${breadcrumbs(crumbs)}
 <section class="section section-tight">
 <div class="wrap">
 <p class="library-status" id="library-status" aria-live="polite"></p>
-<ul class="article-grid" id="library-guides" aria-label="مکمل رہنما" hidden>${[...articles.values()].map(a => `<li data-title="${esc(a.title)}" data-roman="${esc(a.roman || "")}" hidden><a class="article-card" href="/guides/${a.slug}/"><span class="article-text"><span class="kicker">مکمل رہنما</span><strong>${esc(a.title)}</strong><span>${esc(a.summary)}</span></span></a></li>`).join("\n")}</ul>
+<ul class="article-grid" id="library-guides" aria-label="مکمل رہنما" hidden>${newestArticles.map(a => `<li data-title="${esc(a.title)}" data-roman="${esc(a.roman || "")}" hidden><a class="article-card" href="/guides/${a.slug}/"><span class="article-text"><span class="kicker">مکمل رہنما</span><strong>${esc(a.title)}</strong><span>${esc(a.summary)}</span></span></a></li>`).join("\n")}</ul>
 <ul class="vgrid" id="library-grid">${ordered.map(({ v, i }) => videoCard(v, { showTopic: true }).replace("<li ", `<li data-order="${i}" data-views="${v.views}" `)).join("\n")}</ul>
 <p class="library-empty" id="library-empty" hidden>کوئی ویڈیو نہیں ملی۔ کوئی اور لفظ آزمائیں۔</p>
 <div class="center"><button class="btn btn-ghost" type="button" id="library-more" hidden>مزید ویڈیوز</button></div>
@@ -1074,7 +1083,7 @@ for (const t of healthTopics) {
   const list = t.ids.map(id => byId.get(id)).sort((a, b) => b.published.localeCompare(a.published));
   pages.set(`/topics/${t.slug}/`, collectionPage({
     path: `/topics/${t.slug}/`, title: t.title, seoTitle: t.seoTitle, roman: t.roman, description: t.description, list,
-    featured: [...articles.values()].filter(a => a.topic === t.slug),
+    featured: newestArticles.filter(a => a.topic === t.slug).slice(0, 6),
     crumbs: [{ name: "ہوم", path: "/" }, { name: t.title, path: `/topics/${t.slug}/` }]
   }));
 }
@@ -1154,5 +1163,5 @@ const noSlug = videos.filter(v => !slugOf.has(v.id));
 if (noSlug.length) console.warn(`build-site: ${noSlug.length} videos have no slug yet (add them to data/video-slugs.json): ${noSlug.map(v => v.id).join(" ")}`);
 const noCard = health.filter(v => !v.shareCard);
 if (noCard.length) console.warn(`build-site: ${noCard.length} health videos have no share card (run scripts/make-share-cards.mjs)`);
-console.log(`build-site: ${guides.size} written guides, ${articles.size} topic articles, ${moved.length} slug redirects, ${shareCards.size} share cards`);
+console.log(`build-site: ${guides.size} written guides, ${articles.size} topic articles (${queued.length} queued${queued.length ? `, ${queued[0]} to ${queued.at(-1)}` : ""}), ${moved.length} slug redirects, ${shareCards.size} share cards`);
 console.log(`build-site: ${pages.size} pages (${videos.length} watch pages) in ${OUT}/`);
